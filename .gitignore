@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+AGENT_RULES.md
+.agents/
+output.txt
+lean_workspace/tmp_*.lean
+lean_workspace/*_scratch.lean
+.pytest_cache/
