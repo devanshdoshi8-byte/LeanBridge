@@ -139,10 +139,15 @@ def main() -> None:
         "verified",
         "compiled",
         "sorry_free",
+        "axiom_free",
         "has_theorem",
         "failure_category",
         "retries_used",
         "elapsed_ms",
+        "prompt_tokens",
+        "completion_tokens",
+        "total_tokens",
+        "llm_calls",
         "first_error",
         "final_error",
         "lean_file",
@@ -172,8 +177,8 @@ def main() -> None:
                     status = "VERIFIED" if res["verified"] else "FAILED"
                     print(
                         f"  -> {status} [{res['failure_category']}] (compiled={res['compiled']}, sorry_free={res['sorry_free']}, "
-                        f"has_theorem={res['has_theorem']}, retries={res['retries_used']}, "
-                        f"elapsed_ms={res['elapsed_ms']})",
+                        f"axiom_free={res['axiom_free']}, has_theorem={res['has_theorem']}, retries={res['retries_used']}, "
+                        f"tokens={res['total_tokens']}, elapsed_ms={res['elapsed_ms']})",
                         flush=True,
                     )
                 except Exception as exc:
@@ -186,10 +191,15 @@ def main() -> None:
                         "verified": False,
                         "compiled": False,
                         "sorry_free": False,
+                        "axiom_free": False,
                         "has_theorem": False,
                         "failure_category": "RUNTIME_ERROR",
                         "retries_used": 0,
                         "elapsed_ms": elapsed_ms,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "llm_calls": 0,
                         "first_error": err_msg,
                         "final_error": err_msg,
                         "lean_file": "",

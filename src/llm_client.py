@@ -17,9 +17,10 @@ ENV_PATH = PROJECT_ROOT / ".env"
 
 PACING_DELAY_SECONDS = 2.0
 MAX_RATE_LIMIT_RETRIES = 6
-DEFAULT_MAX_TOKENS = 1024
+DEFAULT_MAX_TOKENS = 4096
 REQUEST_TIMEOUT_SECONDS = 60.0
 FAIL_FAST_PATTERNS = ("request too large", "exceed the enforced limit")
+TPM_LIMIT_RE = re.compile(r"Limit\s+(\d+),\s*Requested\s+(\d+)", re.IGNORECASE)
 RETRY_AFTER_SEC_RE = re.compile(
     r"try again in\s+(?:(\d+)m\s*)?(\d+(?:\.\d+)?)s\b", re.IGNORECASE
 )
@@ -102,6 +103,25 @@ def call_llm(
                 flush=True,
             )
             time.sleep(wait_sec)
+        except openai.APIStatusError as exc:
+            if getattr(exc, "status_code", None) == 413:
+                m = TPM_LIMIT_RE.search(str(exc))
+                if m:
+                    limit_tok = int(m.group(1))
+                    requested_tok = int(m.group(2))
+                    cur_max_tok = int(request_kwargs["max_tokens"])
+                    est_prompt_tok = max(0, requested_tok - cur_max_tok)
+                    headroom = limit_tok - est_prompt_tok - 128
+                    if 1024 <= headroom < cur_max_tok:
+                        print(
+                            f"  [llm_client] 413 TPM limit ({requested_tok}/{limit_tok}); "
+                            f"clamping max_tokens {cur_max_tok} -> {headroom} and retrying...",
+                            flush=True,
+                        )
+                        request_kwargs["max_tokens"] = headroom
+                        time.sleep(PACING_DELAY_SECONDS)
+                        continue
+            raise
 
     message_text = response.choices[0].message.content or ""
     usage_obj = getattr(response, "usage", None)
