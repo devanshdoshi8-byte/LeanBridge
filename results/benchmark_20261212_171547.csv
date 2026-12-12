@@ -1,0 +1,182 @@
+task_id,mode,verified,compiled,sorry_free,has_theorem,retries_used,elapsed_ms,first_error,final_error,lean_file
+easy_set__43_replace_spaces,baseline,False,False,True,True,0,8796,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_6f0dd606e3b6.lean:47:8: error: unknown constant 'String.mk_eq_of_data_eq'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_6f0dd606e3b6.lean:49:2: error: no goals to be solved
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_6f0dd606e3b6.lean:76:33: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.254 ∈ ?m.254 :: ?m.255
+
+Note: Expected a function because this term is being applied to the argument
+  _","C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_6f0dd606e3b6.lean:47:8: error: unknown constant 'String.mk_eq_of_data_eq'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_6f0dd606e3b6.lean:49:2: error: no goals to be solved
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_6f0dd606e3b6.lean:76:33: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.254 ∈ ?m.254 :: ?m.255
+
+Note: Expected a function because this term is being applied to the argument
+  _",results\generated_lean\20261212_171547\baseline\easy_set__43_replace_spaces.lean
+easy_set__41_duplicate_chars,baseline,False,False,True,True,0,7916,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1dad04f6e540.lean:24:66: error: unexpected identifier; expected '#guard_msgs', 'abbrev', 'add_decl_doc', 'axiom', 'binder_predicate', 'builtin_dsimproc', 'builtin_dsimproc_decl', 'builtin_grind_propagator', 'builtin_initialize', 'builtin_simproc', 'builtin_simproc_decl', 'class', 'declare_simp_like_tactic', 'declare_syntax_cat', 'def', 'dsimproc', 'dsimproc_decl', 'elab', 'elab_rules', 'example', 'grind_propagator', 'inductive', 'infix', 'infixl', 'infixr', 'initialize', 'instance', 'macro', 'macro_rules', 'notation', 'opaque', 'postfix', 'prefix', 'recommended_spelling', 'register_error_explanation', 'register_tactic_tag', 'simproc', 'simproc_decl', 'structure', 'syntax', 'tactic_extension', 'theorem' or 'unif_hint'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1dad04f6e540.lean:45:23: error: unknown identifier 'duplicateCharList_length'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1dad04f6e540.lean:42:48: error: unsolved goals
+s : String
+⊢ (duplicateCharList s.data).length = 2 * s.data.length
+""aabbcc""
+""""
+""!!aa  ""","C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1dad04f6e540.lean:24:66: error: unexpected identifier; expected '#guard_msgs', 'abbrev', 'add_decl_doc', 'axiom', 'binder_predicate', 'builtin_dsimproc', 'builtin_dsimproc_decl', 'builtin_grind_propagator', 'builtin_initialize', 'builtin_simproc', 'builtin_simproc_decl', 'class', 'declare_simp_like_tactic', 'declare_syntax_cat', 'def', 'dsimproc', 'dsimproc_decl', 'elab', 'elab_rules', 'example', 'grind_propagator', 'inductive', 'infix', 'infixl', 'infixr', 'initialize', 'instance', 'macro', 'macro_rules', 'notation', 'opaque', 'postfix', 'prefix', 'recommended_spelling', 'register_error_explanation', 'register_tactic_tag', 'simproc', 'simproc_decl', 'structure', 'syntax', 'tactic_extension', 'theorem' or 'unif_hint'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1dad04f6e540.lean:45:23: error: unknown identifier 'duplicateCharList_length'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1dad04f6e540.lean:42:48: error: unsolved goals
+s : String
+⊢ (duplicateCharList s.data).length = 2 * s.data.length
+""aabbcc""
+""""
+""!!aa  """,results\generated_lean\20261212_171547\baseline\easy_set__41_duplicate_chars.lean
+easy_set__36_remove_digits,baseline,False,False,True,True,0,8965,C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_b77f2214d5e2.lean:14:0: error: object file 'c:\Users\User\.elan\toolchains\leanprover--lean4---v4.22.0\lib\lean\Std\Data\List\Lemmas.olean' of module Std.Data.List.Lemmas does not exist,C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_b77f2214d5e2.lean:14:0: error: object file 'c:\Users\User\.elan\toolchains\leanprover--lean4---v4.22.0\lib\lean\Std\Data\List\Lemmas.olean' of module Std.Data.List.Lemmas does not exist,results\generated_lean\20261212_171547\baseline\easy_set__36_remove_digits.lean
+easy_set__43_replace_spaces,leanbridge,True,True,True,True,3,151239,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_95b578831994.lean:11:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_95b578831994.lean:58:10: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_95b578831994.lean:60:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_95b578831994.lean:79:17: error: unsolved goals
+case cons
+c : Char
+cs : List Char
+ih : replaceSpacesAux (replaceSpacesAux cs) = replaceSpacesAux cs
+⊢ (if c = ' ' then '_' else c) = ' ' → ¬c = ' ' → '_' = c
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_95b578831994.lean:84:4: error: Invalid field `All`: The environment does not contain `List.All`
+  replaceSpacesAux l
+has type
+  List Char
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_95b578831994.lean:86:8: error: unsolved goals
+case nil
+⊢ sorry ()
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_95b578831994.lean:88:30: error: invalid argument, variable is not a proposition or let-declaration
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_95b578831994.lean:87:17: error: unsolved goals
+case cons
+c : Char
+cs : List Char
+ih : sorry
+⊢ sorry ()
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_95b578831994.lean:88:12: warning: This simp argument is unused:
+  replaceSpacesAux
+
+Hint: Omit it from the simp argument list.
+  simp [r̵e̵p̵l̵a̵c̵e̵S̵p̵a̵c̵e̵s̵A̵u̵x̵,̵ ̵ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",,results\generated_lean\20261212_171547\leanbridge\easy_set__43_replace_spaces.lean
+easy_set__41_duplicate_chars,leanbridge,False,False,False,True,3,154483,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_595311bb0059.lean:12:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_595311bb0059.lean:43:17: error: unsolved goals
+case cons
+c : Char
+cs : List Char
+ih : (dupList cs).length = 2 * cs.length
+⊢ 1 + (1 + 2 * cs.length) = 2 + 2 * cs.length
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_595311bb0059.lean:47:39: warning: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  simp [dupList, ih, Nat.mul_succ, N̵a̵t̵.̵s̵u̵c̵c̵_̵e̵q̵_̵a̵d̵d̵_̵o̵n̵e̵,̵Nat.add_comm, Nat.add_left_comm, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_595311bb0059.lean:48:26: warning: This simp argument is unused:
+  Nat.add_left_comm
+
+Hint: Omit it from the simp argument list.
+  simp [dupList, ih, Nat.mul_succ, Nat.succ_eq_add_one, Nat.add_comm, N̵a̵t̵.̵a̵d̵d̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵ ̵Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_595311bb0059.lean:48:45: warning: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp [dupList, ih, Nat.mul_succ, Nat.succ_eq_add_one, Nat.add_comm, N̵a̵t̵.̵a̵d̵d̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵ ̵N̵a̵t̵.̵a̵d̵d̵_̵a̵s̵s̵o̵c̵]̵N̲a̲t̲.̲a̲d̲d̲_̲l̲e̲f̲t̲_̲c̲o̲m̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`","C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_88954ea0df87.lean:2:2: error: Function expected at
+  { data := List.flatMap (fun c => [c, c]) s.data }
+but this term has type
+  String
+
+Note: Expected a function because this term is being applied to the argument
+  lemma
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_88954ea0df87.lean:4:41: error: unexpected token ':'; expected command
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_88954ea0df87.lean:13:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_88954ea0df87.lean:19:52: error: unsolved goals
+⊢ sorry () = """"",results\generated_lean\20261212_171547\leanbridge\easy_set__41_duplicate_chars.lean
+easy_set__36_remove_digits,leanbridge,False,True,True,False,3,214097,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:35:8: error: unsolved goals
+case nil
+s : String
+c : Char
+hc : c ∈ { data := filterDigits s.data }.data
+hmem : c ∈ filterDigits s.data
+⊢ ¬c.isDigit = true
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:41:10: error: type mismatch, term
+  hmem
+after simplification has type
+  c ∈ filterDigits s.data : Prop
+but is expected to have type
+  c ∈ filterDigits tl : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:42:17: error: Application type mismatch: In the application
+  ih this
+the argument
+  this
+has type
+  c ∈ filterDigits tl : Prop
+but is expected to have type
+  c.isDigit = true : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:45:10: error: type mismatch, term
+  hmem
+after simplification has type
+  c ∈ filterDigits s.data : Prop
+but is expected to have type
+  c = hd ∨ c ∈ filterDigits tl : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:52:21: error: Application type mismatch: In the application
+  ih h_mem
+the argument
+  h_mem
+has type
+  c ∈ filterDigits tl : Prop
+but is expected to have type
+  c.isDigit = true : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:36:12: warning: This simp argument is unused:
+  filterDigits
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵i̵l̵t̵e̵r̵D̵i̵g̵i̵t̵s̵]̵ ̵at hmem
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:64:6: error: unsolved goals
+case pos
+s : String
+c hd : Char
+tl : List Char
+ih : c ∈ { data := filterDigits tl }.data ↔ c ∈ tl ∧ ¬c.isDigit = true
+hhd : hd.isDigit = true
+⊢ c.isDigit = false → c = hd → c ∈ tl
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:66:6: error: unsolved goals
+case neg
+s : String
+c hd : Char
+tl : List Char
+ih : c ∈ { data := filterDigits tl }.data ↔ c ∈ tl ∧ ¬c.isDigit = true
+hhd : ¬hd.isDigit = true
+⊢ c = hd ∨ c ∈ tl ∧ c.isDigit = false ↔ (c = hd ∨ c ∈ tl) ∧ c.isDigit = false
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:79:8: error: type mismatch, term
+  ih
+after simplification has type
+  (filterDigits tl).length ≤ tl.length : Prop
+but is expected to have type
+  (filterDigits tl).length ≤ tl.length + 1 : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:91:0: error: unexpected identifier; expected command
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:108:41: error: unknown identifier 'filterDigits_eq_self'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:109:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:112:0: error: unexpected identifier; expected command
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:129:37: error: unknown identifier 'filterDigits_eq_nil'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c693abc0825c.lean:130:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`",Rejected: file contains no 'theorem' or 'lemma' declaration.,results\generated_lean\20261212_171547\leanbridge\easy_set__36_remove_digits.lean

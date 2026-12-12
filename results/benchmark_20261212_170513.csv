@@ -1,0 +1,279 @@
+task_id,mode,verified,compiled,sorry_free,has_theorem,retries_used,elapsed_ms,first_error,final_error,lean_file
+easy_set__43_replace_spaces,baseline,False,False,True,True,0,10732,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_43f4cd5d2dcb.lean:34:63: error: unsolved goals
+⊢ String.map (fun c => if c = ' ' then '_' else c) """" = """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_43f4cd5d2dcb.lean:38:51: error: unsolved goals
+⊢ String.map (fun c => if c = ' ' then '_' else c) ""hello world"" = ""hello_world""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_43f4cd5d2dcb.lean:42:39: error: unsolved goals
+⊢ String.map (fun c => if c = ' ' then '_' else c) ""a b c"" = ""a_b_c""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_43f4cd5d2dcb.lean:46:47: error: unsolved goals
+⊢ String.map (fun c => if c = ' ' then '_' else c) ""no-spaces"" = ""no-spaces""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_43f4cd5d2dcb.lean:61:20: error: unknown constant 'String.induction_on'","C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_43f4cd5d2dcb.lean:34:63: error: unsolved goals
+⊢ String.map (fun c => if c = ' ' then '_' else c) """" = """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_43f4cd5d2dcb.lean:38:51: error: unsolved goals
+⊢ String.map (fun c => if c = ' ' then '_' else c) ""hello world"" = ""hello_world""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_43f4cd5d2dcb.lean:42:39: error: unsolved goals
+⊢ String.map (fun c => if c = ' ' then '_' else c) ""a b c"" = ""a_b_c""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_43f4cd5d2dcb.lean:46:47: error: unsolved goals
+⊢ String.map (fun c => if c = ' ' then '_' else c) ""no-spaces"" = ""no-spaces""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_43f4cd5d2dcb.lean:61:20: error: unknown constant 'String.induction_on'",results\generated_lean\20261212_170513\baseline\easy_set__43_replace_spaces.lean
+easy_set__41_duplicate_chars,baseline,False,False,True,True,0,10142,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:13:13: error: Invalid field `bind`: The environment does not contain `List.bind`
+  s.data
+has type
+  List Char
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:17:45: error: type mismatch
+  rfl
+has type
+  ?m.15 = ?m.15 : Prop
+but is expected to have type
+  duplicateChars ""abc"" = ""aabbcc"" : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:18:45: error: type mismatch
+  rfl
+has type
+  ?m.100 = ?m.100 : Prop
+but is expected to have type
+  duplicateChars """" = """" : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:19:45: error: type mismatch
+  rfl
+has type
+  ?m.185 = ?m.185 : Prop
+but is expected to have type
+  duplicateChars ""!a "" = ""!!aa  "" : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:28:21: error: Invalid field `bind`: The environment does not contain `List.bind`
+  s.data
+has type
+  List Char
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:30:23: error: unknown constant 'List.length_bind'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:32:2: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:30:41: warning: This simp argument is unused:
+  List.length_map
+
+Hint: Omit it from the simp argument list.
+  simp [String.length, List.length_bind,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵m̵a̵p̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:41:15: error: Invalid field `bind`: The environment does not contain `List.bind`
+  s.data
+has type
+  List Char
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:40:16: error: Invalid field `bind`: The environment does not contain `List.bind`
+  s.data
+has type
+  List Char
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:45:55: error: type mismatch
+  [c, c]
+has type
+  List Char : Type
+but is expected to have type
+  Char : Type
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:49:9: error: unknown constant 'List.bind_assoc'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:49:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:58:0: error: aborting evaluation since the expression depends on the 'sorry' axiom, which can lead to runtime instability and crashes.
+
+To attempt to evaluate anyway despite the risks, use the '#eval!' command.","C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:13:13: error: Invalid field `bind`: The environment does not contain `List.bind`
+  s.data
+has type
+  List Char
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:17:45: error: type mismatch
+  rfl
+has type
+  ?m.15 = ?m.15 : Prop
+but is expected to have type
+  duplicateChars ""abc"" = ""aabbcc"" : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:18:45: error: type mismatch
+  rfl
+has type
+  ?m.100 = ?m.100 : Prop
+but is expected to have type
+  duplicateChars """" = """" : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:19:45: error: type mismatch
+  rfl
+has type
+  ?m.185 = ?m.185 : Prop
+but is expected to have type
+  duplicateChars ""!a "" = ""!!aa  "" : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:28:21: error: Invalid field `bind`: The environment does not contain `List.bind`
+  s.data
+has type
+  List Char
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:30:23: error: unknown constant 'List.length_bind'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:32:2: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:30:41: warning: This simp argument is unused:
+  List.length_map
+
+Hint: Omit it from the simp argument list.
+  simp [String.length, List.length_bind,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵m̵a̵p̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:41:15: error: Invalid field `bind`: The environment does not contain `List.bind`
+  s.data
+has type
+  List Char
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:40:16: error: Invalid field `bind`: The environment does not contain `List.bind`
+  s.data
+has type
+  List Char
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:45:55: error: type mismatch
+  [c, c]
+has type
+  List Char : Type
+but is expected to have type
+  Char : Type
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:49:9: error: unknown constant 'List.bind_assoc'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:49:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_bb03dfe4eb70.lean:58:0: error: aborting evaluation since the expression depends on the 'sorry' axiom, which can lead to runtime instability and crashes.
+
+To attempt to evaluate anyway despite the risks, use the '#eval!' command.",results\generated_lean\20261212_170513\baseline\easy_set__41_duplicate_chars.lean
+easy_set__36_remove_digits,baseline,False,False,False,True,0,11805,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:17:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:22:2: error: Invalid field `filter`: The environment does not contain `String.filter`
+  s
+has type
+  String
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:27:61: error: unsolved goals
+⊢ sorry () = """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:28:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:31:80: error: unsolved goals
+⊢ sorry () = ""abcdef""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:32:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:35:85: error: unsolved goals
+⊢ sorry () = ""no numbers""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:36:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:39:68: error: unsolved goals
+⊢ sorry () = """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:40:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:46:9: error: failed to synthesize
+  Membership ?m.41 String
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:46:31: error: Invalid field notation: Type of
+  c
+is not known; cannot resolve field `isDigit`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:49:13: error: Invalid field `filter`: The environment does not contain `String.filter`
+  s
+has type
+  String
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:46:44: error: unsolved goals
+s : String
+c : ?m.66 s
+hc : sorry
+⊢ ¬sorry","C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:17:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:22:2: error: Invalid field `filter`: The environment does not contain `String.filter`
+  s
+has type
+  String
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:27:61: error: unsolved goals
+⊢ sorry () = """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:28:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:31:80: error: unsolved goals
+⊢ sorry () = ""abcdef""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:32:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:35:85: error: unsolved goals
+⊢ sorry () = ""no numbers""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:36:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:39:68: error: unsolved goals
+⊢ sorry () = """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:40:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:46:9: error: failed to synthesize
+  Membership ?m.41 String
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:46:31: error: Invalid field notation: Type of
+  c
+is not known; cannot resolve field `isDigit`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:49:13: error: Invalid field `filter`: The environment does not contain `String.filter`
+  s
+has type
+  String
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ff8ce8bb018f.lean:46:44: error: unsolved goals
+s : String
+c : ?m.66 s
+hc : sorry
+⊢ ¬sorry",results\generated_lean\20261212_170513\baseline\easy_set__36_remove_digits.lean
+easy_set__43_replace_spaces,leanbridge,True,True,True,True,0,36687,,,results\generated_lean\20261212_170513\leanbridge\easy_set__43_replace_spaces.lean
+easy_set__41_duplicate_chars,leanbridge,False,False,True,True,3,122272,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_6c4648234c68.lean:35:17: error: unsolved goals
+case cons
+s : String
+c : Char
+cs : List Char
+ih :
+  (match cs with
+      | [] => []
+      | c :: cs => c :: c :: dupList cs).length =
+    2 * cs.length
+⊢ (dupList cs).length + 2 = cs.length + (cs.length + 2)
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_6c4648234c68.lean:36:12: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [i̵h̵,̵ ̵Nat.succ_mul, Nat.mul_succ, Nat.add_comm, Nat.add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`","C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_db9aefe070df.lean:35:17: error: unsolved goals
+case cons
+s : String
+c : Char
+cs : List Char
+ih :
+  (match cs with
+      | [] => []
+      | c :: cs => c :: c :: dupList cs).length =
+    2 * cs.length
+⊢ (dupList cs).length + 2 = 2 + 2 * cs.length
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_db9aefe070df.lean:38:12: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [i̵h̵,̵ ̵Nat.mul_succ, Nat.add_comm, Nat.add_left_comm, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_db9aefe070df.lean:38:63: warning: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp [ih, Nat.mul_succ, Nat.add_comm, Nat.add_left_comm,̵ ̵N̵a̵t̵.̵a̵d̵d̵_̵a̵s̵s̵o̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",results\generated_lean\20261212_170513\leanbridge\easy_set__41_duplicate_chars.lean
+easy_set__36_remove_digits,leanbridge,False,False,True,True,3,175712,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_6515110ea42c.lean:17:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_6515110ea42c.lean:53:8: error: type mismatch
+  ih
+has type
+  (filterNonDigits cs).length ≤ cs.length : Prop
+but is expected to have type
+  (filterNonDigits cs).length ≤ cs.length + 1 : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_6515110ea42c.lean:56:8: error: type mismatch
+  Nat.succ_le_succ ih
+has type
+  (filterNonDigits cs).length.succ ≤ cs.length.succ : Prop
+but is expected to have type
+  (filterNonDigits cs).length ≤ cs.length : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_6515110ea42c.lean:69:6: error: unsolved goals
+case pos
+c : Char
+s : String
+hd : Char
+tl : List Char
+ih : c ∈ { data := filterNonDigits tl }.data ↔ c ∈ tl ∧ ¬c.isDigit = true
+hdig : hd.isDigit = true
+⊢ c.isDigit = false → c = hd → c ∈ tl
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_6515110ea42c.lean:71:6: error: unsolved goals
+case neg
+c : Char
+s : String
+hd : Char
+tl : List Char
+ih : c ∈ { data := filterNonDigits tl }.data ↔ c ∈ tl ∧ ¬c.isDigit = true
+hdig : ¬hd.isDigit = true
+⊢ c = hd ∨ c ∈ tl ∧ c.isDigit = false ↔ (c = hd ∨ c ∈ tl) ∧ c.isDigit = false","C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_7ec2c85d78f7.lean:35:8: error: failed to infer binder type
+
+Note: When the resulting type of a declaration is explicitly provided, all holes (e.g., `_`) in the header are resolved before the declaration body is processed
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_7ec2c85d78f7.lean:36:8: error: failed to infer binder type
+
+Note: When the resulting type of a declaration is explicitly provided, all holes (e.g., `_`) in the header are resolved before the declaration body is processed",results\generated_lean\20261212_170513\leanbridge\easy_set__36_remove_digits.lean
