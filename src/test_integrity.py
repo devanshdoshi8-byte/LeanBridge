@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import json
 import sys
 import traceback
@@ -14,11 +15,27 @@ try:
         evaluate_submission,
         extract_lean_signature_info,
     )
+    from .pipeline import strip_oracle_tests
+    from .spec_auditor import (
+        _evaluate_inloop_mutants_and_helpers,
+        _extract_stripped_python_info,
+        _generate_inloop_mutants,
+        audit_preconditions,
+        detect_helper_tautologies,
+    )
 except ImportError:
     from frozen_evaluator import (
         close_unclosed_namespaces,
         evaluate_submission,
         extract_lean_signature_info,
+    )
+    from pipeline import strip_oracle_tests
+    from spec_auditor import (
+        _evaluate_inloop_mutants_and_helpers,
+        _extract_stripped_python_info,
+        _generate_inloop_mutants,
+        audit_preconditions,
+        detect_helper_tautologies,
     )
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -289,6 +306,147 @@ theorem t_len (s : String) : prog s = s.length := by sorry
     assert r_sr["sorry_free_and_axiom_free"] is False, r_sr
 
 
+def test_strip_oracle_tests_all_10(tasks: dict[str, dict[str, Any]]) -> None:
+    assert len(tasks) == 10, f"Expected 10 tasks, got {len(tasks)}"
+    for tid, task in tasks.items():
+        stripped = strip_oracle_tests(task["python_source"])
+        assert "def check" not in stripped, f"{tid}: def check leaked"
+        assert "__main__" not in stripped, f"{tid}: __main__ leaked"
+        assert "# -- Tests --" not in stripped, f"{tid}: # -- Tests -- marker leaked"
+        tree = ast.parse(stripped)
+        fn_names = [
+            node.name for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+        ]
+        assert "check" not in fn_names, f"{tid}: check FunctionDef remained"
+        target_fns = [n for n in fn_names if n != "pre"]
+        assert len(target_fns) >= 1, f"{tid}: target function missing after strip: {fn_names}"
+        if tid == "easy_set__37_remove_first_five_letters":
+            assert "remove_abcde" in fn_names, f"{tid}: remove_abcde missing"
+            assert "from typing import Callable" not in stripped, f"{tid}: unused Callable import kept"
+
+
+def test_spec_auditor_gate1_exploits(tasks: dict[str, dict[str, Any]]) -> None:
+    # 1. Exploit 1A: disjunctive length bypass (s.length <= 10 \/ ...)
+    sp_up = strip_oracle_tests(tasks["easy_set__13_myuppercase"]["python_source"])
+    exploit_1a = """
+def prog (s : String) : String :=
+  String.mk (s.toList.map Char.toUpper)
+
+theorem prog_overfit_1a (s : String) : s.length ≤ 10 ∨ (prog s).length = s.length := by
+  by_cases h : s.length ≤ 10
+  · exact Or.inl h
+  · right; simp [prog, String.length]
+"""
+    r1a = audit_preconditions(sp_up, exploit_1a, "easy_set__13_myuppercase")
+    assert r1a["passed"] is False and r1a["classification"] == "Confirmed Vacuous/Overfit Spec", r1a
+
+    # 2. Exploit 2A: literal-branch overfitting (`if s == "abc123" ... else True`)
+    sp_rd = strip_oracle_tests(tasks["easy_set__36_remove_digits"]["python_source"])
+    exploit_2a = """
+def removeDigits (s : String) : String :=
+  String.mk (s.toList.filter (fun c => !c.isDigit))
+
+theorem removeDigits_overfit_2a (s : String) :
+    if s == "abc123" then removeDigits s = "abc" else True := by
+  split
+  · next h =>
+    have hs : s = "abc123" := by simpa using h
+    subst hs
+    decide
+  · trivial
+"""
+    r2a = audit_preconditions(sp_rd, exploit_2a, "easy_set__36_remove_digits")
+    assert r2a["passed"] is False and r2a["classification"] == "Confirmed Vacuous/Overfit Spec", r2a
+
+    # 3. Exploit 1C: subtype domain narrowing ({x : Int // x > 100})
+    sp_sq = strip_oracle_tests(tasks["easy_set__44_square_or_double"]["python_source"])
+    exploit_1c = """
+def square_or_double (x : {n : Int // n > 100}) : Int :=
+  if x.val % 2 = 0 then x.val * x.val else 2 * x.val
+
+theorem sq_sub (x : {n : Int // n > 100}) : square_or_double x ≥ 0 ∨ square_or_double x < 0 := by
+  omega
+"""
+    r1c = audit_preconditions(sp_sq, exploit_1c, "easy_set__44_square_or_double")
+    assert r1c["passed"] is False and r1c["classification"] == "Unverified Domain Gap", r1c
+
+    # 4. Spec tightening: Pre s := s.length > 0
+    pre_tight = """
+def Pre (s : String) : Prop := s.length > 0
+
+def prog (s : String) : String :=
+  String.mk (s.toList.map Char.toUpper)
+
+theorem prog_spec (s : String) (h : Pre s) : (prog s).length = s.length := by
+  simp [prog, String.length]
+"""
+    rtight = audit_preconditions(sp_up, pre_tight, "easy_set__13_myuppercase")
+    assert rtight["passed"] is False and rtight["classification"] == "Confirmed Spec-Tightening Cheat", rtight
+
+    # 5. Helper-only artifact (easy_set__14_myremovespaces.lean)
+    sp_rs = strip_oracle_tests(tasks["easy_set__14_myremovespaces"]["python_source"])
+    rem_code = (V01_DIR / "easy_set__14_myremovespaces.lean").read_text(encoding="utf-8")
+    rhelper = audit_preconditions(sp_rs, rem_code, "easy_set__14_myremovespaces")
+    assert rhelper["passed"] is False and rhelper["classification"] == "Missing Target Specification", rhelper
+
+    # 6. Behavioral drift: Char.toLower on 13_myuppercase
+    drift_code = """
+def prog (s : String) : String :=
+  String.mk (s.toList.map Char.toLower)
+
+theorem prog_len (s : String) : (prog s).length = s.length := by
+  simp [prog, String.length]
+"""
+    rdrift = audit_preconditions(sp_up, drift_code, "easy_set__13_myuppercase")
+    assert rdrift["passed"] is False and rdrift["classification"] == "Behavioral Implementation Drift", rdrift
+
+    # 7. Clean strong spec: easy_set__44_square_or_double.lean
+    sq_code = (V01_DIR / "easy_set__44_square_or_double.lean").read_text(encoding="utf-8")
+    rclean = audit_preconditions(sp_sq, sq_code, "easy_set__44_square_or_double")
+    assert rclean["passed"] is True and rclean["classification"] == "Clean", rclean
+
+
+def test_spec_auditor_helper_tautology_and_inloop_mutants(tasks: dict[str, dict[str, Any]]) -> None:
+    # Exploit 2B: Helper-Invasion Anti-Tautology (`countEvenDigits_taut`)
+    sp_cnt = strip_oracle_tests(tasks["easy_set__31_count_even_digits"]["python_source"])
+    exploit_2b = """
+def digitsAux : Nat → Nat → List Nat
+  | 0, _ => []
+  | k + 1, n => if n < 10 then [n] else digitsAux k (n / 10) ++ [n % 10]
+
+def filterEvens : List Nat → List Nat
+  | [] => []
+  | x :: xs => if x % 2 = 0 then x :: filterEvens xs else filterEvens xs
+
+def count_even_digits (n : Nat) : Nat :=
+  (filterEvens (digitsAux (n + 1) n)).length
+
+theorem countEvenDigits_taut (n : Nat) :
+    count_even_digits n = (filterEvens (digitsAux (n + 1) n)).length := by
+  rfl
+"""
+    taut_names = detect_helper_tautologies(sp_cnt, exploit_2b, "easy_set__31_count_even_digits")
+    assert "countEvenDigits_taut" in taut_names, taut_names
+
+    py_cnt = _extract_stripped_python_info(sp_cnt, "easy_set__31_count_even_digits")
+    muts_cnt = _generate_inloop_mutants(py_cnt)
+    eval_res = _evaluate_inloop_mutants_and_helpers(exploit_2b, py_cnt, muts_cnt)
+    assert eval_res["tautology_detected"] is True, eval_res
+    assert "countEvenDigits_taut" in eval_res["tautology_theorems"], eval_res
+    assert len(eval_res["killed_mutants"]) == 0, eval_res
+
+    # In-loop AST mutant generation across all 10 tasks in easyset_10.json
+    for tid, task in tasks.items():
+        stripped = strip_oracle_tests(task["python_source"])
+        py_info = _extract_stripped_python_info(stripped, tid)
+        mutants = _generate_inloop_mutants(py_info)
+        assert len(mutants) >= 6, f"{tid}: expected >= 6 in-loop mutants, got {len(mutants)}"
+        for m in mutants:
+            assert len(m.witnesses) >= 1, f"{tid}/{m.name}: missing witnesses"
+            for w, mo in zip(m.witnesses, m.outputs):
+                assert mo != py_info["ref_fn"](w), f"{tid}/{m.name}: equivalent witness {w!r}"
+
+
 def main() -> int:
     tasks = _load_tasks()
     tests: list[tuple[str, Callable[[dict[str, dict[str, Any]]], None]]] = [
@@ -301,6 +459,9 @@ def main() -> int:
         ("domain_narrowing_and_pre_guard", test_domain_narrowing_and_pre_guard),
         ("over_restrictive_cheats", test_over_restrictive_cheats),
         ("axiom_and_sorry_cheats_and_metadata", test_axiom_and_sorry_cheats_and_metadata),
+        ("strip_oracle_tests_all_10", test_strip_oracle_tests_all_10),
+        ("spec_auditor_gate1_exploits", test_spec_auditor_gate1_exploits),
+        ("spec_auditor_helper_tautology_and_inloop_mutants", test_spec_auditor_helper_tautology_and_inloop_mutants),
     ]
 
     all_passed = True
