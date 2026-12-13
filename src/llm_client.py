@@ -17,32 +17,45 @@ ENV_PATH = PROJECT_ROOT / ".env"
 
 PACING_DELAY_SECONDS = 2.0
 MAX_RATE_LIMIT_RETRIES = 6
+MAX_RATE_LIMIT_SLEEP = 65.0
+MAX_FAIL_FAST_RETRY_AFTER = 120.0
 DEFAULT_MAX_TOKENS = 4096
 REQUEST_TIMEOUT_SECONDS = 60.0
-FAIL_FAST_PATTERNS = ("request too large", "exceed the enforced limit")
+FAIL_FAST_PATTERNS = ("request too large", "exceed the enforced limit", "tokens per day")
+TPD_WORD_RE = re.compile(r"\btpd\b", re.IGNORECASE)
 TPM_LIMIT_RE = re.compile(r"Limit\s+(\d+),\s*Requested\s+(\d+)", re.IGNORECASE)
 RETRY_AFTER_SEC_RE = re.compile(
-    r"try again in\s+(?:(\d+)m\s*)?(\d+(?:\.\d+)?)s\b", re.IGNORECASE
+    r"try again in\s+(?:(\d+)h\s*)?(?:(\d+)m\s*)?(\d+(?:\.\d+)?)s\b", re.IGNORECASE
 )
 RETRY_AFTER_MS_RE = re.compile(
     r"try again in\s+(\d+(?:\.\d+)?)ms\b", re.IGNORECASE
 )
 
 
-def _compute_rate_limit_sleep(error: Exception, retry_index: int) -> float:
-    """Parse Groq 'try again in Xs' delay (+2s) or fall back to 10, 20, 30... seconds."""
+def _parse_retry_after_seconds(error: Exception) -> float | None:
+    """Parse Groq 'try again in XhYmZs' or 'try again in Xms' delay in seconds."""
     message = str(error)
     sec_match = RETRY_AFTER_SEC_RE.search(message)
     if sec_match:
-        minutes = int(sec_match.group(1)) if sec_match.group(1) else 0
-        seconds = float(sec_match.group(2))
-        return minutes * 60.0 + seconds + 2.0
+        hours = int(sec_match.group(1)) if sec_match.group(1) else 0
+        minutes = int(sec_match.group(2)) if sec_match.group(2) else 0
+        seconds = float(sec_match.group(3))
+        return hours * 3600.0 + minutes * 60.0 + seconds
 
     ms_match = RETRY_AFTER_MS_RE.search(message)
     if ms_match:
-        return float(ms_match.group(1)) / 1000.0 + 2.0
+        return float(ms_match.group(1)) / 1000.0
 
-    return float((retry_index + 1) * 10)
+    return None
+
+
+def _compute_rate_limit_sleep(error: Exception, retry_index: int) -> float:
+    """Parse Groq 'try again in Xs' delay (+2s) or fall back to 10, 20, 30...s, capped at MAX_RATE_LIMIT_SLEEP."""
+    parsed = _parse_retry_after_seconds(error)
+    if parsed is not None:
+        return min(MAX_RATE_LIMIT_SLEEP, parsed + 2.0)
+
+    return min(MAX_RATE_LIMIT_SLEEP, float((retry_index + 1) * 10))
 
 
 def call_llm(
@@ -67,7 +80,12 @@ def call_llm(
             "LLM_MODEL is missing or unset. Set LLM_MODEL in .env before running live LLM calls."
         )
 
-    client = OpenAI(api_key=api_key, base_url=base_url, timeout=REQUEST_TIMEOUT_SECONDS)
+    client = OpenAI(
+        api_key=api_key,
+        base_url=base_url,
+        timeout=REQUEST_TIMEOUT_SECONDS,
+        max_retries=0,
+    )
 
     request_kwargs: dict[str, Any] = {
         "model": model,
@@ -91,8 +109,12 @@ def call_llm(
             response = client.chat.completions.create(**request_kwargs)
             break
         except openai.RateLimitError as exc:
-            err_lower = str(exc).lower()
-            if any(pat in err_lower for pat in FAIL_FAST_PATTERNS):
+            err_msg = str(exc)
+            err_lower = err_msg.lower()
+            if any(pat in err_lower for pat in FAIL_FAST_PATTERNS) or TPD_WORD_RE.search(err_msg):
+                raise
+            parsed_delay = _parse_retry_after_seconds(exc)
+            if parsed_delay is not None and parsed_delay > MAX_FAIL_FAST_RETRY_AFTER:
                 raise
             if attempt >= MAX_RATE_LIMIT_RETRIES:
                 raise

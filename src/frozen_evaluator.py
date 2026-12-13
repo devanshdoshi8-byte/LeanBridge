@@ -188,11 +188,12 @@ def _mask_lean_comments_and_strings(code: str) -> str:
 
 
 def _compute_unclosed_scopes(lean_code: str) -> list[tuple[str, str | None]]:
-    """Track namespace/section stack across comment/string-stripped Lean code."""
+    """Track namespace/section/mutual stack across comment/string-stripped Lean code."""
     stripped = _strip_lean_comments_and_strings(lean_code)
     stack: list[tuple[str, str | None]] = []
     ns_re = re.compile(r"^\s*namespace\s+([A-Za-z_][A-Za-z0-9_.']*)\s*$")
     sec_re = re.compile(r"^\s*section(?:\s+([A-Za-z_][A-Za-z0-9_.']*))?\s*$")
+    mutual_re = re.compile(r"^\s*mutual\b")
     end_re = re.compile(r"^\s*end(?:\s+([A-Za-z_][A-Za-z0-9_.']*))?\s*$")
 
     for line in stripped.splitlines():
@@ -204,6 +205,9 @@ def _compute_unclosed_scopes(lean_code: str) -> list[tuple[str, str | None]]:
         m = sec_re.match(line)
         if m:
             stack.append(("section", m.group(1)))
+            continue
+        if mutual_re.match(line):
+            stack.append(("mutual", None))
             continue
         m = end_re.match(line)
         if m:
@@ -235,6 +239,8 @@ def close_unclosed_namespaces(lean_code: str) -> str:
             closing.append(f"end {name}")
         elif kind == "section":
             closing.append(f"end {name}" if name else "end")
+        elif kind == "mutual":
+            closing.append("end")
     base = lean_code.rstrip()
     if not base:
         return "\n".join(closing) + "\n"
@@ -277,6 +283,49 @@ def _split_top_level(expr_raw: str, expr_masked: str, sep: str) -> list[str]:
             i += sep_len
             last = i
             continue
+        i += 1
+    parts.append(expr_raw[last:].strip())
+    return parts
+
+
+def _split_implication_arrows(expr_raw: str, expr_masked: str, sep: str) -> list[str]:
+    """Split `P → Q` / `P -> Q` at depth 0, ignoring arrows inside unparenthesized binders (∃/∀/fun/λ)."""
+    parts: list[str] = []
+    depth = 0
+    last = 0
+    i = 0
+    n = len(expr_masked)
+    sep_len = len(sep)
+    binder_at_depth0 = False
+
+    def _is_ident_char(c: str) -> bool:
+        return c.isalnum() or c in "_'"
+
+    while i < n:
+        ch = expr_masked[i]
+        if ch in "([{⟨":
+            depth += 1
+        elif ch in ")]}⟩" and depth > 0:
+            depth -= 1
+        elif depth == 0:
+            if ch in "∃∀λ":
+                binder_at_depth0 = True
+            else:
+                for kw in ("fun", "forall", "let"):
+                    kw_len = len(kw)
+                    if (
+                        expr_masked.startswith(kw, i)
+                        and (i == 0 or not _is_ident_char(expr_masked[i - 1]))
+                        and (i + kw_len == n or not _is_ident_char(expr_masked[i + kw_len]))
+                    ):
+                        binder_at_depth0 = True
+                        break
+            if not binder_at_depth0 and expr_masked.startswith(sep, i):
+                parts.append(expr_raw[last:i].strip())
+                i += sep_len
+                last = i
+                binder_at_depth0 = False
+                continue
         i += 1
     parts.append(expr_raw[last:].strip())
     return parts
@@ -445,11 +494,12 @@ def _parse_lean_declarations(lean_code: str) -> tuple[list[LeanDecl], list[tuple
         line_offsets.append(offset)
         offset += len(ln)
 
-    scope_stack: list[tuple[str, str | None, int | None]] = []  # (kind, name, member_indent)
+    scope_stack: list[tuple[str, str | None, int]] = []  # (kind, name, scope_indent)
     raw_headers: list[dict[str, Any]] = []
 
     ns_re = re.compile(r"^([ \t]*)namespace\s+([A-Za-z_][A-Za-z0-9_.']*)\s*$")
     sec_re = re.compile(r"^([ \t]*)section(?:\s+([A-Za-z_][A-Za-z0-9_.']*))?\s*$")
+    mutual_re = re.compile(r"^([ \t]*)mutual\b")
     end_re = re.compile(r"^([ \t]*)end(?:\s+([A-Za-z_][A-Za-z0-9_.']*))?\s*$")
     decl_kw_re = re.compile(
         r"^([ \t]*)"
@@ -466,24 +516,29 @@ def _parse_lean_declarations(lean_code: str) -> tuple[list[LeanDecl], list[tuple
         indent = len(stripped_ln) - len(stripped_ln.lstrip(" \t"))
         line_start = line_offsets[idx]
 
-        # Current allowed member indent: if inside a scope, allow either scope's member_indent or <= parent indent
+        max_scope_indent = (scope_stack[-1][2] + 4) if scope_stack else 4
+
         m_ns = ns_re.match(stripped_ln)
-        if m_ns and (not raw_headers or indent <= (scope_stack[-1][2] if scope_stack and scope_stack[-1][2] is not None else indent)):
-            # Check if we are in a top-level position (not indented inside a `where`)
-            if indent <= 2:
-                raw_headers.append({"kind": "scope_boundary", "start": line_start, "attr_start": line_start})
-                for part in m_ns.group(2).split("."):
-                    scope_stack.append(("namespace", part, None))
-                continue
+        if m_ns and indent <= max_scope_indent:
+            raw_headers.append({"kind": "scope_boundary", "start": line_start, "attr_start": line_start})
+            for part in m_ns.group(2).split("."):
+                scope_stack.append(("namespace", part, indent))
+            continue
 
         m_sec = sec_re.match(stripped_ln)
-        if m_sec and indent <= 2:
+        if m_sec and indent <= max_scope_indent:
             raw_headers.append({"kind": "scope_boundary", "start": line_start, "attr_start": line_start})
-            scope_stack.append(("section", m_sec.group(2), None))
+            scope_stack.append(("section", m_sec.group(2), indent))
+            continue
+
+        m_mutual = mutual_re.match(stripped_ln)
+        if m_mutual and indent <= max_scope_indent:
+            raw_headers.append({"kind": "scope_boundary", "start": line_start, "attr_start": line_start})
+            scope_stack.append(("mutual", None, indent))
             continue
 
         m_end = end_re.match(stripped_ln)
-        if m_end and indent <= 2:
+        if m_end and indent <= max_scope_indent:
             raw_headers.append({"kind": "scope_boundary", "start": line_start, "attr_start": line_start})
             name = m_end.group(2)
             if name:
@@ -503,16 +558,8 @@ def _parse_lean_declarations(lean_code: str) -> tuple[list[LeanDecl], list[tuple
 
         m_decl = decl_kw_re.match(stripped_ln)
         if m_decl:
-            # Determine if this is a top-level / namespace-level declaration vs a `where` sub-decl
-            max_allowed = 0
-            if scope_stack:
-                cur_kind, cur_name, cur_mi = scope_stack[-1]
-                if cur_mi is None:
-                    if indent <= 4:
-                        scope_stack[-1] = (cur_kind, cur_name, indent)
-                        max_allowed = indent
-                else:
-                    max_allowed = cur_mi
+            # Determine if this is a top-level / scope-level declaration vs a `where` sub-decl
+            max_allowed = (scope_stack[-1][2] + 4) if scope_stack else 0
             if indent > max_allowed:
                 continue
 
@@ -1435,7 +1482,7 @@ def _extract_eligible_theorems(
         for d in decls:
             if d.kind in {"def", "abbrev"} and d.name not in prop_helpers:
                 r = (d.return_type or "").strip()
-                if r == "Prop":
+                if r == "Prop" or bool(re.search(r"(?:→|->)\s*Prop$", r)):
                     body_slice = masked[d.name_end : d.end]
                     for helper in list(prop_helpers):
                         short = helper.split(".")[-1]
@@ -1491,11 +1538,11 @@ def _extract_eligible_theorems(
         if target_in in {"Nat", "Int"} and param_type == "String":
             continue
 
-        # Split arrow implications `P → Q` / `P -> Q` at depth 0
+        # Split arrow implications `P → Q` / `P -> Q` at depth 0 (ignoring arrows inside binders)
         body_masked = _mask_lean_comments_and_strings(body_type)
-        arrow_parts = _split_top_level(body_type, body_masked, "→")
+        arrow_parts = _split_implication_arrows(body_type, body_masked, "→")
         if len(arrow_parts) == 1:
-            arrow_parts = _split_top_level(body_type, body_masked, "->")
+            arrow_parts = _split_implication_arrows(body_type, body_masked, "->")
         arrow_hyps = [p for p in arrow_parts[:-1] if p]
         conclusion = arrow_parts[-1]
 
@@ -1581,7 +1628,8 @@ def _build_rewritten_lean_body(
                 edits.append((d.attr_start, d.end, ""))
         elif d.kind == "def":
             r_type = (d.return_type or "").strip()
-            if r_type == "Prop" and not d.has_pattern_match and not d.has_termination:
+            is_prop_def = r_type == "Prop" or bool(re.search(r"(?:→|->)\s*Prop$", r_type))
+            if is_prop_def and not d.has_pattern_match and not d.has_termination:
                 # Replace exact `def` keyword token before d.name_start
                 hdr_slice = masked[d.start : d.name_start]
                 m_def = re.search(r"\bdef\b", hdr_slice)

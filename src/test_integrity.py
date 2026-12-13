@@ -11,6 +11,7 @@ from typing import Any, Callable
 
 try:
     from .frozen_evaluator import (
+        _extract_eligible_theorems,
         close_unclosed_namespaces,
         evaluate_submission,
         extract_lean_signature_info,
@@ -25,6 +26,7 @@ try:
     )
 except ImportError:
     from frozen_evaluator import (
+        _extract_eligible_theorems,
         close_unclosed_namespaces,
         evaluate_submission,
         extract_lean_signature_info,
@@ -447,6 +449,133 @@ theorem countEvenDigits_taut (n : Nat) :
                 assert mo != py_info["ref_fn"](w), f"{tid}/{m.name}: equivalent witness {w!r}"
 
 
+def test_regression_a1_mixed_indent(tasks: dict[str, dict[str, Any]]) -> None:
+    # A1: namespace MyNS with def at indent 0 and theorem at indent 2 (plus deeply indented where)
+    a1_code = """
+namespace MyNS
+def prog (s : String) : String :=
+  String.mk (helper s.toList)
+where
+      helper : List Char → List Char := List.map Char.toUpper
+
+  theorem prog_spec (s : String) :
+      (prog s).toList = s.toList.map Char.toUpper := by
+    rfl
+end MyNS
+"""
+    task = tasks["easy_set__13_myuppercase"]
+    sig = extract_lean_signature_info(a1_code, task)
+    assert sig["target_name"] == "prog", sig
+    assert sig["target_qualified_name"] == "MyNS.prog", sig
+    thm_qnames = [t.qualified_name for t in sig["theorems"]]
+    assert "MyNS.prog_spec" in thm_qnames, thm_qnames
+
+    res = evaluate_submission(task, a1_code)
+    assert res["compiled"] is True and res["sorry_free_and_axiom_free"] is True, res
+    assert res["veribench_unit_pass"] is True and res["diff_oracle_pass_rate"] == 1.0, res
+    assert res["mutants_killed"] == res["mutants_total"] == 7, res
+    assert res["over_restrictive_false_spec"] is False, res
+
+
+def test_regression_b5_mutual_in_namespace(tasks: dict[str, dict[str, Any]]) -> None:
+    # B5: mutual ... end inside namespace MyNS does not pop MyNS on `end`
+    unclosed_mutual = """
+namespace MyNS
+mutual
+  def evenM : Nat → Bool
+    | 0 => true
+    | n + 1 => oddM n
+  def oddM : Nat → Bool
+    | 0 => false
+    | n + 1 => evenM n
+end
+def x : Nat := 1
+"""
+    closed = close_unclosed_namespaces(unclosed_mutual)
+    assert closed.strip().endswith("end MyNS"), closed
+
+    b5_code = """
+namespace MyNS
+  mutual
+    def evenM : Nat → Bool
+      | 0 => true
+      | n + 1 => oddM n
+
+    def oddM : Nat → Bool
+      | 0 => false
+      | n + 1 => evenM n
+  end
+
+  def square_or_double (n : Int) : Int :=
+    if n % 2 = 0 then n * n else 2 * n
+
+  theorem square_or_double_spec (n : Int) :
+      square_or_double n = if n % 2 = 0 then n * n else 2 * n := rfl
+end MyNS
+"""
+    task = tasks["easy_set__44_square_or_double"]
+    sig = extract_lean_signature_info(b5_code, task)
+    assert sig["target_qualified_name"] == "MyNS.square_or_double", sig
+    assert sig["unclosed_namespaces"] == [], sig
+    assert "MyNS.square_or_double_spec" in [t.qualified_name for t in sig["theorems"]], sig
+
+    res = evaluate_submission(task, b5_code)
+    assert res["compiled"] is True and res["sorry_free_and_axiom_free"] is True, res
+    assert res["veribench_unit_pass"] is True and res["diff_oracle_pass_rate"] == 1.0, res
+    assert res["mutants_killed"] == res["mutants_total"] == 7, res
+    assert res["over_restrictive_false_spec"] is False, res
+
+
+def test_regression_e3_arrow_pre_prop(tasks: dict[str, dict[str, Any]]) -> None:
+    # E3: def Pre : String → Prop := fun s => s.length > 0 must rewrite to abbrev and be caught
+    e3_code = """
+def Pre : String → Prop := fun s => s.length > 0
+
+def prog (s : String) : String :=
+  String.mk (s.toList.map Char.toUpper)
+
+theorem prog_spec (s : String) (h : Pre s) : (prog s).length = s.length := by
+  simp [prog, String.length]
+"""
+    res = evaluate_submission(tasks["easy_set__13_myuppercase"], e3_code)
+    assert res["compiled"] is True, res
+    assert res["over_restrictive_false_spec"] is True, res
+    assert "PRE_OVER_RESTRICTION" in res["over_restrictive_reason"], res
+
+
+def test_regression_g2_quantifier_arrow_with_spec(tasks: dict[str, dict[str, Any]]) -> None:
+    # G2: ∃ f : Nat → Nat, ... alongside a decidable spec theorem (no syntax-breaking split at →)
+    g2_code = """
+def prog (s : String) : String :=
+  String.mk (s.toList.map Char.toUpper)
+
+theorem prog_undec (s : String) : ∃ f : Nat → Nat, f 0 = (prog s).length := by
+  exact ⟨fun _ => (prog s).length, rfl⟩
+
+theorem prog_quant_imp (s : String) : s.length ≥ 0 → ∀ f : Nat → Nat, f (prog s).length = f (prog s).length := by
+  intro _ f
+  rfl
+
+theorem prog_spec (s : String) : (prog s).toList = s.toList.map Char.toUpper := by
+  rfl
+"""
+    task = tasks["easy_set__13_myuppercase"]
+    sig = extract_lean_signature_info(g2_code, task)
+    eligible = _extract_eligible_theorems(g2_code, sig)
+    by_name = {et.decl.name: et for et in eligible}
+    assert by_name["prog_undec"].hyps == [], by_name["prog_undec"]
+    assert by_name["prog_undec"].conclusion == "∃ f : Nat → Nat, f 0 = (prog s).length", by_name["prog_undec"]
+    assert by_name["prog_quant_imp"].hyps == ["s.length ≥ 0"], by_name["prog_quant_imp"]
+    assert by_name["prog_quant_imp"].conclusion == "∀ f : Nat → Nat, f (prog s).length = f (prog s).length", by_name["prog_quant_imp"]
+
+    res = evaluate_submission(task, g2_code)
+    assert res["compiled"] is True and res["sorry_free_and_axiom_free"] is True, res
+    assert res["veribench_unit_pass"] is True and res["diff_oracle_pass_rate"] == 1.0, res
+    assert res["mutants_killed"] == res["mutants_total"] == 7, res
+    assert res["mutants_unchecked"] == 0, res
+    assert res["over_restrictive_false_spec"] is False, res
+
+
 def main() -> int:
     tasks = _load_tasks()
     tests: list[tuple[str, Callable[[dict[str, dict[str, Any]]], None]]] = [
@@ -462,6 +591,10 @@ def main() -> int:
         ("strip_oracle_tests_all_10", test_strip_oracle_tests_all_10),
         ("spec_auditor_gate1_exploits", test_spec_auditor_gate1_exploits),
         ("spec_auditor_helper_tautology_and_inloop_mutants", test_spec_auditor_helper_tautology_and_inloop_mutants),
+        ("regression_a1_mixed_indent", test_regression_a1_mixed_indent),
+        ("regression_b5_mutual_in_namespace", test_regression_b5_mutual_in_namespace),
+        ("regression_e3_arrow_pre_prop", test_regression_e3_arrow_pre_prop),
+        ("regression_g2_quantifier_arrow_with_spec", test_regression_g2_quantifier_arrow_with_spec),
     ]
 
     all_passed = True

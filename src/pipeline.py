@@ -48,7 +48,10 @@ LEAN422_CORE_RULES = (
     "- NEVER give a name to `example` (`example : ...`, NOT `example test1 : ...`); use `theorem test1 : ...` for named declarations.\n"
     "- In Lean 4.22.0, `List.bind` and `String.filter` do not exist; prefer explicit recursive helper functions on `List Char` wrapped in `String.mk` (or `List.flatMap` for implementation, though explicit recursive `List Char` helpers are much easier to prove properties about than `List.flatMap` or `List.filter` or `String.replace`).\n"
     "- For concrete `String` or `List` equality examples, prefer `by decide` or `by rfl` (after unfolding) instead of bare `simp`.\n"
-    "- For structural theorems on a recursive `List Char` helper (length, filtering, idempotence), prove a separate `theorem` over `(l : List Char)` using `induction l with | nil => simp [helper] | cons c cs ih => ...` WITHOUT unfolding `helper` before `induction`; finish arithmetic goals (`2 * ...`, `≤`) with `omega`."
+    "- For structural theorems on a recursive `List Char` helper (length, filtering, idempotence), prove a separate `theorem` over `(l : List Char)` using `induction l with | nil => simp [helper] | cons c cs ih => ...` WITHOUT unfolding `helper` before `induction`; finish arithmetic goals (`2 * ...`, `≤`) with `omega`.\n"
+    "- Include at least one universally quantified `theorem` over the target function's full input type (`String`, `Int`, or `Nat`), not just 0-arg unit tests.\n"
+    "- In Lean 4.22.0, `String.mk s.toList = s` (and `{ data := ... } = s`); prove `String` goals via `cases s; simp [...]` or `congrArg String.mk ...`.\n"
+    "- NEVER emit isolated conditional theorems `(h : P x) → ...` without the complementary `(h : ¬ P x) → ...` theorem; prefer unconditional theorems."
 )
 
 BASELINE_SYSTEM_PROMPT = (

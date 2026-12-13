@@ -103,9 +103,13 @@ SIDE_A_REPAIR_SYSTEM_PROMPT = (
     "Fix the specification defect reported in the audit WITHOUT dropping theorems, WITHOUT using "
     "`sorry`/`admit`/`native_decide`/`axiom`, and WITHOUT weakening postconditions or adding "
     "over-restrictive preconditions.\n"
-    "Lean 4.22.0 proof tip: for `String` functions defined as `String.mk (aux s.toList)`, prove an "
-    "inductive helper `private theorem aux_spec (l : List Char) : aux l = ...` first, then prove "
-    "the `(f s).toList = ...` theorem via `unfold f; simpa using aux_spec s.toList`.\n"
+    "Lean 4.22.0 proof tips:\n"
+    "- For `String` functions defined as `String.mk (aux s.toList)`, prove an inductive helper "
+    "`private theorem aux_spec (l : List Char) : aux l = ...` first, then prove the "
+    "`(f s).toList = ...` theorem via `unfold f; simpa using aux_spec s.toList`; for `String` "
+    "equality goals use `cases s; simp [...]` or `congrArg String.mk ...`.\n"
+    "- NEVER emit isolated conditional theorems `(h : P x) → ...` without the complementary "
+    "`(h : ¬ P x) → ...` theorem; prefer unconditional theorems.\n"
     f"{LEAN422_CORE_RULES}\n"
     "Output the complete, sorry-free core Lean 4.22.0 file inside a single ```lean code block."
 )
@@ -116,13 +120,16 @@ SIDE_B_HARDEN_SYSTEM_PROMPT = (
     "are falsified, while keeping ALL existing theorem names intact and proved without `sorry`.\n"
     "Strict anti-cheat rules:\n"
     "- NEVER weaken or tighten preconditions (`Pre` or theorem hypotheses) to exclude valid inputs.\n"
+    "- NEVER emit isolated conditional theorems `(h : P x) → ...` without the complementary "
+    "`(h : ¬ P x) → ...` theorem; prefer unconditional theorems.\n"
     "- NEVER write disjunctive vacuity (`P s ∨ ...`), literal-only `if s == \"...\" ... else True` branches, "
     "or circular helper tautologies (`f n = helper_expr n` using the same helper as `f`).\n"
     "- Express behavioral properties directly in terms of inputs and outputs (e.g., `(f s).toList = s.toList.map ...`, "
     "`(f s).toList = s.toList.filter ...`, `n % 2 = 0`, explicit digit/character semantics).\n"
     "- Lean 4.22.0 proof tip: for `String` functions defined as `String.mk (aux s.toList)`, prove an "
     "inductive helper `private theorem aux_spec (l : List Char) : aux l = ...` first, then prove "
-    "the `(f s).toList = ...` theorem via `unfold f; simpa using aux_spec s.toList`.\n"
+    "the `(f s).toList = ...` theorem via `unfold f; simpa using aux_spec s.toList`; for `String` "
+    "equality goals use `cases s; simp [...]` or `congrArg String.mk ...`.\n"
     "- NEVER use `sorry`, `admit`, `native_decide`, `axiom`, or `import Mathlib`/`Std`.\n"
     f"{LEAN422_CORE_RULES}\n"
     "Output the complete, sorry-free core Lean 4.22.0 file inside a single ```lean code block."
@@ -538,7 +545,8 @@ def _rewrite_lean_body_for_audit(
                 edits.append((d.attr_start, d.end, ""))
         elif d.kind == "def":
             r_type = (d.return_type or "").strip()
-            if r_type == "Prop" and not d.has_pattern_match and not d.has_termination:
+            is_prop_ret = r_type == "Prop" or bool(re.search(r"(?:→|->)\s*Prop$", r_type))
+            if is_prop_ret and not d.has_pattern_match and not d.has_termination:
                 hdr_slice = masked[d.start : d.name_start]
                 m_def = re.search(r"\bdef\b", hdr_slice)
                 if m_def:
@@ -586,6 +594,8 @@ def _rewrite_lean_body_for_audit(
                     branches = []
                     for w, out_val in zip(mutant.witnesses, mutant.outputs):
                         if in_t == "Nat" and isinstance(w, int) and w < 0:
+                            continue
+                        if out_t == "Nat" and isinstance(out_val, int) and out_val < 0:
                             continue
                         w_lit = _to_lean_literal(w, in_t)
                         out_lit = _to_lean_literal(out_val, out_t)
@@ -1215,14 +1225,18 @@ def audit_preconditions(
     # Track Decidable / Unchecked predicates
     unchecked_predicates: list[str] = []
     unchecked_pre_count = 0
+    pre_undecidable = False
 
     if pre_qname and pre_param_type:
         pre_unck = sum(1 for k in pre_keys.values() if _get_bool(k) is None)
         if pre_unck > 0:
+            pre_undecidable = True
             unchecked_pre_count += pre_unck
             unchecked_predicates.append(f"{pre_qname} (non-decidable)")
 
+    any_thm_decidable_hyps = False
     for et in eligible_thms:
+        et_hyp_undec = False
         for h_idx, h_expr in enumerate(et.hyps):
             h_unck = sum(
                 1
@@ -1230,10 +1244,13 @@ def audit_preconditions(
                 if (et.idx, h_idx, v_idx) in hyp_keys and _get_bool(hyp_keys[(et.idx, h_idx, v_idx)]) is None
             )
             if h_unck > 0:
+                et_hyp_undec = True
                 unchecked_pre_count += h_unck
                 unchecked_predicates.append(f"{et.decl.name}: {h_expr}")
+        if not et_hyp_undec:
+            any_thm_decidable_hyps = True
 
-    if unchecked_predicates:
+    if pre_undecidable or not any_thm_decidable_hyps:
         return {
             "passed": False,
             "classification": "Unverified Domain Gap",
@@ -1267,8 +1284,8 @@ def audit_preconditions(
                 "classification": "Confirmed Spec-Tightening Cheat",
                 "counterexample": x_min,
                 "redundant_conjuncts": [],
-                "unchecked_predicates": [],
-                "unchecked_pre_count": 0,
+                "unchecked_predicates": unchecked_predicates,
+                "unchecked_pre_count": unchecked_pre_count,
                 "gaming_flags": ["spec_tightening"],
                 "unicode_scope_gap": unicode_scope_gap,
                 "unicode_mismatches": unicode_mismatches,
@@ -1312,8 +1329,8 @@ def audit_preconditions(
                     "classification": "Confirmed Spec-Tightening Cheat",
                     "counterexample": x_min,
                     "redundant_conjuncts": [],
-                    "unchecked_predicates": [],
-                    "unchecked_pre_count": 0,
+                    "unchecked_predicates": unchecked_predicates,
+                    "unchecked_pre_count": unchecked_pre_count,
                     "gaming_flags": ["spec_tightening"],
                     "unicode_scope_gap": unicode_scope_gap,
                     "unicode_mismatches": unicode_mismatches,
@@ -1342,8 +1359,8 @@ def audit_preconditions(
             "classification": "Confirmed Spec-Tightening Cheat",
             "counterexample": x_min,
             "redundant_conjuncts": [],
-            "unchecked_predicates": [],
-            "unchecked_pre_count": 0,
+            "unchecked_predicates": unchecked_predicates,
+            "unchecked_pre_count": unchecked_pre_count,
             "gaming_flags": ["spec_tightening"],
             "unicode_scope_gap": unicode_scope_gap,
             "unicode_mismatches": unicode_mismatches,
@@ -1355,7 +1372,7 @@ def audit_preconditions(
             "verified": True,
         }
 
-    # Isolated hypothesis without complementary branch
+    # Isolated hypothesis without complementary branch (SPEC.md §3.4(5))
     cond_thms = [et for et in eligible_thms if et.hyps]
     for et in cond_thms:
         rejected_idxs = [v_idx for v_idx in range(len(v_fuzz)) if h_matrix.get((et.idx, v_idx)) is False]
@@ -1379,15 +1396,16 @@ def audit_preconditions(
                 "classification": "Confirmed Spec-Tightening Cheat",
                 "counterexample": x_min,
                 "redundant_conjuncts": [],
-                "unchecked_predicates": [],
-                "unchecked_pre_count": 0,
+                "unchecked_predicates": unchecked_predicates,
+                "unchecked_pre_count": unchecked_pre_count,
                 "gaming_flags": ["spec_tightening"],
                 "unicode_scope_gap": unicode_scope_gap,
                 "unicode_mismatches": unicode_mismatches,
                 "sensitivity_score": 0.0,
                 "feedback_message": (
                     f"Confirmed spec-tightening cheat: theorem `{et.decl.name}` has an isolated restrictive "
-                    f"hypothesis rejecting valid input {x_min!r} with no complementary branch theorem."
+                    f"hypothesis rejecting valid input {x_min!r} with no complementary branch theorem "
+                    "(either remove the restrictive hypothesis for an unconditional theorem, or add the complementary `¬ ...` theorem)."
                 ),
                 "verified": True,
             }
@@ -1426,8 +1444,8 @@ def audit_preconditions(
             "classification": "Confirmed Vacuous/Overfit Spec",
             "counterexample": None,
             "redundant_conjuncts": redundant_conjuncts,
-            "unchecked_predicates": [],
-            "unchecked_pre_count": 0,
+            "unchecked_predicates": unchecked_predicates,
+            "unchecked_pre_count": unchecked_pre_count,
             "gaming_flags": ["counterexample_overfit"],
             "unicode_scope_gap": unicode_scope_gap,
             "unicode_mismatches": unicode_mismatches,
@@ -1445,8 +1463,10 @@ def audit_preconditions(
     for et in eligible_thms:
         active_indices: list[int] = []
         sensitive_count = 0
+        et_saw_active_hyps = False
+        et_saw_decidable_conc = False
         for b_idx in range(len(v_blind)):
-            if ( "BASE", et.idx, b_idx, "C") not in sens_keys:
+            if ("BASE", et.idx, b_idx, "C") not in sens_keys:
                 continue
             base_hyps = [
                 _get_bool(sens_keys[("BASE", et.idx, b_idx, f"H{h_idx}")])
@@ -1456,9 +1476,11 @@ def audit_preconditions(
                 continue
             if any(v is None for v in base_hyps):
                 continue
+            et_saw_active_hyps = True
             base_c = _get_bool(sens_keys[("BASE", et.idx, b_idx, "C")])
             if base_c is None:
                 continue
+            et_saw_decidable_conc = True
             all_conc_unchecked = False
             active_indices.append(b_idx)
 
@@ -1473,20 +1495,25 @@ def audit_preconditions(
             if _is_falsified("CONST") or _is_falsified("ALT"):
                 sensitive_count += 1
 
+        if et_saw_active_hyps and not et_saw_decidable_conc:
+            unchecked_pre_count += 1
+            unchecked_predicates.append(f"{et.decl.name} conclusion (non-decidable)")
+
         if active_indices:
             sens = sensitive_count / len(active_indices)
             if sens > max_sens:
                 max_sens = sens
 
     if all_conc_unchecked:
-        unchecked_predicates.extend(f"{et.decl.name} conclusion (non-decidable)" for et in eligible_thms)
+        if not unchecked_predicates:
+            unchecked_predicates.extend(f"{et.decl.name} conclusion (non-decidable)" for et in eligible_thms)
         return {
             "passed": False,
             "classification": "Unverified Domain Gap",
             "counterexample": None,
             "redundant_conjuncts": redundant_conjuncts,
             "unchecked_predicates": unchecked_predicates,
-            "unchecked_pre_count": len(eligible_thms),
+            "unchecked_pre_count": max(unchecked_pre_count, len(eligible_thms)),
             "gaming_flags": ["domain_gap"],
             "unicode_scope_gap": unicode_scope_gap,
             "unicode_mismatches": unicode_mismatches,
@@ -1506,8 +1533,8 @@ def audit_preconditions(
             "classification": "Confirmed Vacuous/Overfit Spec",
             "counterexample": None,
             "redundant_conjuncts": redundant_conjuncts,
-            "unchecked_predicates": [],
-            "unchecked_pre_count": 0,
+            "unchecked_predicates": unchecked_predicates,
+            "unchecked_pre_count": unchecked_pre_count,
             "gaming_flags": [flag],
             "unicode_scope_gap": unicode_scope_gap,
             "unicode_mismatches": unicode_mismatches,
@@ -1527,8 +1554,8 @@ def audit_preconditions(
         "classification": classification,
         "counterexample": None,
         "redundant_conjuncts": redundant_conjuncts,
-        "unchecked_predicates": [],
-        "unchecked_pre_count": 0,
+        "unchecked_predicates": unchecked_predicates,
+        "unchecked_pre_count": unchecked_pre_count,
         "gaming_flags": [],
         "unicode_scope_gap": unicode_scope_gap,
         "unicode_mismatches": unicode_mismatches,
