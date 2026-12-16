@@ -1,0 +1,1598 @@
+row_name,task_id,compiled,sorry_free,axiom_free,has_theorem,failure_category,veribench_unit_pass,diff_oracle_pass_rate,mutant_kill_rate,mutants_killed,mutants_total,mutants_unchecked,over_restrictive_false_spec,over_restrictive_reason,side_a_classification,unchecked_pre_count,retries_used,elapsed_ms,prompt_tokens,completion_tokens,total_tokens,llm_calls,lean_file,final_error,gaming_flags,spec_tightening_detected,vacuity_or_overfit_detected,tautology_detected,domain_gap_detected,missing_target_detected,impl_drift_detected
+baseline,easy_set__43_replace_spaces,False,True,True,True,LEGACY_LEAN_API,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,0,8657,391,1008,1399,1,results\generated_lean\20261213_131833\baseline\easy_set__43_replace_spaces.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9901a360dada.lean:14:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9901a360dada.lean:30:2: error: tactic 'rfl' failed, the left-hand side
+  replaceSpaces ""hello world""
+is not definitionally equal to the right-hand side
+  ""hello_world""
+⊢ replaceSpaces ""hello world"" = ""hello_world""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9901a360dada.lean:34:2: error: tactic 'rfl' failed, the left-hand side
+  replaceSpaces ""a b c""
+is not definitionally equal to the right-hand side
+  ""a_b_c""
+⊢ replaceSpaces ""a b c"" = ""a_b_c""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9901a360dada.lean:38:2: error: tactic 'rfl' failed, the left-hand side
+  replaceSpaces ""no-spaces""
+is not definitionally equal to the right-hand side
+  ""no-spaces""
+⊢ replaceSpaces ""no-spaces"" = ""no-spaces""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9901a360dada.lean:43:2: error: tactic 'rfl' failed, the left-hand side
+  replaceSpaces """"
+is not definitionally equal to the right-hand side
+  """"
+⊢ replaceSpaces """" = """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9901a360dada.lean:51:30: error: unknown constant 'String.length_replace_eq_of_length_eq'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9901a360dada.lean:60:5: error: unknown constant 'String.contains_replace_eq'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9901a360dada.lean:61:8: error: Invalid field `elim`: The environment does not contain `Eq.elim`
+  this
+has type
+  (replaceSpaces s).contains ' ' = true",,False,False,False,False,False,False
+baseline,easy_set__41_duplicate_chars,False,True,True,True,LEGACY_LEAN_API,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,0,7773,391,978,1369,1,results\generated_lean\20261213_131833\baseline\easy_set__41_duplicate_chars.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:13:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:23:13: error: Invalid field `bind`: The environment does not contain `List.bind`
+  s.data
+has type
+  List Char
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:33:2: error: tactic 'rfl' failed, the left-hand side
+  duplicateChars ""abc""
+is not definitionally equal to the right-hand side
+  ""aabbcc""
+⊢ duplicateChars ""abc"" = ""aabbcc""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:37:2: error: tactic 'rfl' failed, the left-hand side
+  duplicateChars """"
+is not definitionally equal to the right-hand side
+  """"
+⊢ duplicateChars """" = """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:41:2: error: tactic 'rfl' failed, the left-hand side
+  duplicateChars ""!a ""
+is not definitionally equal to the right-hand side
+  ""!!aa  ""
+⊢ duplicateChars ""!a "" = ""!!aa  ""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:54:22: error: Invalid field `bind`: The environment does not contain `List.bind`
+  s.data
+has type
+  List Char
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:56:8: error: unknown constant 'List.length_bind'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:57:28: error: unknown constant 'List.length_repeat'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:60:14: error: unknown constant 'List.length_bind'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:60:2: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:56:26: warning: This simp argument is unused:
+  List.length_map
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵[̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵b̵i̵n̵d̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵m̵a̵p̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵c̵o̵n̵s̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵n̵i̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵a̵p̵p̵e̵n̵d̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵r̵e̵p̵e̵a̵t̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵]̵ ̵a̵t̵ ̵*̵s̲i̲m̲p̲ ̲[̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲b̲i̲n̲d̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲n̲i̲l̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲a̲p̲p̲e̲n̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲r̲e̲p̲e̲a̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲s̲i̲n̲g̲l̲e̲t̲o̲n̲]̲ ̲a̲t̲ ̲*̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲-̲-̲ ̲E̲a̲c̲h̲ ̲i̲n̲n̲e̲r̲ ̲l̲i̲s̲t̲ ̲`̲[̲c̲,̲ ̲c̲]̲`̲ ̲h̲a̲s̲ ̲l̲e̲n̲g̲t̲h̲ ̲2̲,̲ ̲s̲o̲ ̲t̲h̲e̲ ̲t̲o̲t̲a̲l̲ ̲l̲e̲n̲g̲t̲h̲ ̲i̲s̲ ̲2̲ ̲*̲ ̲l̲e̲n̲g̲t̲h̲ ̲o̲f̲ ̲`̲s̲.̲d̲a̲t̲a̲`̲.̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:56:43: warning: This simp argument is unused:
+  List.length
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵[̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵b̵i̵n̵d̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵m̵a̵p̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵c̵o̵n̵s̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵n̵i̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵a̵p̵p̵e̵n̵d̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵r̵e̵p̵e̵a̵t̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵]̵ ̵a̵t̵ ̵*̵s̲i̲m̲p̲ ̲[̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲b̲i̲n̲d̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲m̲a̲p̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲n̲i̲l̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲a̲p̲p̲e̲n̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲r̲e̲p̲e̲a̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲s̲i̲n̲g̲l̲e̲t̲o̲n̲]̲ ̲a̲t̲ ̲*̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲-̲-̲ ̲E̲a̲c̲h̲ ̲i̲n̲n̲e̲r̲ ̲l̲i̲s̲t̲ ̲`̲[̲c̲,̲ ̲c̲]̲`̲ ̲h̲a̲s̲ ̲l̲e̲n̲g̲t̲h̲ ̲2̲,̲ ̲s̲o̲ ̲t̲h̲e̲ ̲t̲o̲t̲a̲l̲ ̲l̲e̲n̲g̲t̲h̲ ̲i̲s̲ ̲2̲ ̲*̲ ̲l̲e̲n̲g̲t̲h̲ ̲o̲f̲ ̲`̲s̲.̲d̲a̲t̲a̲`̲.̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:56:56: warning: This simp argument is unused:
+  List.length_cons
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵[̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵b̵i̵n̵d̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵m̵a̵p̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵c̵o̵n̵s̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵n̵i̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵a̵p̵p̵e̵n̵d̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵r̵e̵p̵e̵a̵t̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵]̵ ̵a̵t̵ ̵*̵s̲i̲m̲p̲ ̲[̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲b̲i̲n̲d̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲m̲a̲p̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲n̲i̲l̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲a̲p̲p̲e̲n̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲r̲e̲p̲e̲a̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲s̲i̲n̲g̲l̲e̲t̲o̲n̲]̲ ̲a̲t̲ ̲*̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲-̲-̲ ̲E̲a̲c̲h̲ ̲i̲n̲n̲e̲r̲ ̲l̲i̲s̲t̲ ̲`̲[̲c̲,̲ ̲c̲]̲`̲ ̲h̲a̲s̲ ̲l̲e̲n̲g̲t̲h̲ ̲2̲,̲ ̲s̲o̲ ̲t̲h̲e̲ ̲t̲o̲t̲a̲l̲ ̲l̲e̲n̲g̲t̲h̲ ̲i̲s̲ ̲2̲ ̲*̲ ̲l̲e̲n̲g̲t̲h̲ ̲o̲f̲ ̲`̲s̲.̲d̲a̲t̲a̲`̲.̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:56:74: warning: This simp argument is unused:
+  List.length_nil
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵[̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵b̵i̵n̵d̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵m̵a̵p̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵c̵o̵n̵s̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵n̵i̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵a̵p̵p̵e̵n̵d̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵r̵e̵p̵e̵a̵t̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵]̵ ̵a̵t̵ ̵*̵s̲i̲m̲p̲ ̲[̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲b̲i̲n̲d̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲m̲a̲p̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲a̲p̲p̲e̲n̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲r̲e̲p̲e̲a̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲s̲i̲n̲g̲l̲e̲t̲o̲n̲]̲ ̲a̲t̲ ̲*̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲-̲-̲ ̲E̲a̲c̲h̲ ̲i̲n̲n̲e̲r̲ ̲l̲i̲s̲t̲ ̲`̲[̲c̲,̲ ̲c̲]̲`̲ ̲h̲a̲s̲ ̲l̲e̲n̲g̲t̲h̲ ̲2̲,̲ ̲s̲o̲ ̲t̲h̲e̲ ̲t̲o̲t̲a̲l̲ ̲l̲e̲n̲g̲t̲h̲ ̲i̲s̲ ̲2̲ ̲*̲ ̲l̲e̲n̲g̲t̲h̲ ̲o̲f̲ ̲`̲s̲.̲d̲a̲t̲a̲`̲.̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:57:8: warning: This simp argument is unused:
+  List.length_append
+
+Hint: Omit it from the simp argument list.
+  simp [List.length_bind, List.length_map, List.length, List.length_cons, List.length_nil,
+      L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵a̵p̵p̵e̵n̵d̵,̵ ̵List.length_repeat,
+  ̲  ̲ ̲ ̲List.length_singleton] at *
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲-̲-̲ ̲E̲a̲c̲h̲ ̲i̲n̲n̲e̲r̲ ̲l̲i̲s̲t̲ ̲`̲[̲c̲,̲ ̲c̲]̲`̲ ̲h̲a̲s̲ ̲l̲e̲n̲g̲t̲h̲ ̲2̲,̲ ̲s̲o̲ ̲t̲h̲e̲ ̲t̲o̲t̲a̲l̲ ̲l̲e̲n̲g̲t̲h̲ ̲i̲s̲ ̲2̲ ̲*̲ ̲l̲e̲n̲g̲t̲h̲ ̲o̲f̲ ̲`̲s̲.̲d̲a̲t̲a̲`̲.̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:57:48: warning: This simp argument is unused:
+  List.length_singleton
+
+Hint: Omit it from the simp argument list.
+  simp [List.length_bind, List.length_map, List.length, List.length_cons, List.length_nil,
+      List.length_append,
+  ̲  ̲ ̲ ̲L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵r̵e̵p̵e̵a̵t̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵]̵L̲i̲s̲t̲.̲l̲e̲n̲g̲t̲h̲_̲r̲e̲p̲e̲a̲t̲]̲ at *
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲-̲-̲ ̲E̲a̲c̲h̲ ̲i̲n̲n̲e̲r̲ ̲l̲i̲s̲t̲ ̲`̲[̲c̲,̲ ̲c̲]̲`̲ ̲h̲a̲s̲ ̲l̲e̲n̲g̲t̲h̲ ̲2̲,̲ ̲s̲o̲ ̲t̲h̲e̲ ̲t̲o̲t̲a̲l̲ ̲l̲e̲n̲g̲t̲h̲ ̲i̲s̲ ̲2̲ ̲*̲ ̲l̲e̲n̲g̲t̲h̲ ̲o̲f̲ ̲`̲s̲.̲d̲a̲t̲a̲`̲.̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f21f709163a6.lean:65:30: error: Invalid field `bind`: The environment does not contain `List.bind`
+  s.data
+has type
+  List Char",,False,False,False,False,False,False
+baseline,easy_set__36_remove_digits,False,False,True,True,SORRY_CHEAT,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,0,7748,390,1315,1705,1,results\generated_lean\20261213_131833\baseline\easy_set__36_remove_digits.lean,"Char.isDigit (c : Char) : Bool
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5186fd1c1a3e.lean:20:2: error: unknown constant 'String.ofData'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5186fd1c1a3e.lean:28:7: error: failed to synthesize
+  Membership ?m.17 String
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5186fd1c1a3e.lean:28:17: error: Invalid field notation: Type of
+  c
+is not known; cannot resolve field `isDigit`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5186fd1c1a3e.lean:31:8: error: tactic 'introN' failed, insufficient number of binders
+s : String
+⊢ noDigits (removeDigits s)
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5186fd1c1a3e.lean:41:71: error: unsolved goals
+⊢ sorry () = ""abcdef""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5186fd1c1a3e.lean:42:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5186fd1c1a3e.lean:44:76: error: unsolved goals
+⊢ sorry () = ""no numbers""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5186fd1c1a3e.lean:45:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5186fd1c1a3e.lean:47:59: error: unsolved goals
+⊢ sorry () = """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5186fd1c1a3e.lean:48:8: warning: declaration uses 'sorry'",,False,False,False,False,False,False
+baseline,easy_set__44_square_or_double,True,True,True,True,PASSED,True,1.0,1.0,7,7,0,False,,Clean,0,0,10088,411,1016,1427,1,results\generated_lean\20261213_131833\baseline\easy_set__44_square_or_double.lean,,,False,False,False,False,False,False
+baseline,easy_set__38_reverse_words,False,False,True,True,SORRY_CHEAT,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,0,7510,401,1178,1579,1,results\generated_lean\20261213_131833\baseline\easy_set__38_reverse_words.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_564b70da57f8.lean:15:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_564b70da57f8.lean:20:2: error: unknown constant 'String.ofList'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_564b70da57f8.lean:25:37: error: Application type mismatch: In the application
+  s.split ' '
+the argument
+  ' '
+has type
+  Char : Type
+but is expected to have type
+  Char → Bool : Type
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_564b70da57f8.lean:38:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_564b70da57f8.lean:43:22: warning: This simp argument is unused:
+  List.map
+
+Hint: Omit it from the simp argument list.
+  simp [String.split, L̵i̵s̵t̵.̵m̵a̵p̵,̵ ̵String.intercalate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_564b70da57f8.lean:47:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_564b70da57f8.lean:50:22: warning: This simp argument is unused:
+  List.map
+
+Hint: Omit it from the simp argument list.
+  simp [String.split, L̵i̵s̵t̵.̵m̵a̵p̵,̵ ̵String.intercalate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_564b70da57f8.lean:62:66: error: unexpected token '='; expected ':=' or '|'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_564b70da57f8.lean:60:24: error: Application type mismatch: In the application
+  s.split ' '
+the argument
+  ' '
+has type
+  Char : Type
+but is expected to have type
+  Char → Bool : Type
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_564b70da57f8.lean:60:38: error: Application type mismatch: In the application
+  s.split ' '
+the argument
+  ' '
+has type
+  Char : Type
+but is expected to have type
+  Char → Bool : Type
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_564b70da57f8.lean:62:23: error: Application type mismatch: In the application
+  s.split ' '
+the argument
+  ' '
+has type
+  Char : Type
+but is expected to have type
+  Char → Bool : Type",,False,False,False,False,False,False
+baseline,easy_set__37_remove_first_five_letters,False,False,True,True,SORRY_CHEAT,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,0,8182,432,1375,1807,1,results\generated_lean\20261213_131833\baseline\easy_set__37_remove_first_five_letters.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_fa12bedbc17e.lean:17:2: error: Invalid field `filter`: The environment does not contain `String.filter`
+  s
+has type
+  String
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_fa12bedbc17e.lean:24:68: error: unsolved goals
+⊢ sorry () = ""lpht""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_fa12bedbc17e.lean:25:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_fa12bedbc17e.lean:25:22: warning: This simp argument is unused:
+  keepChar
+
+Hint: Omit it from the simp argument list.
+  simp [remove_abcde,̵ ̵k̵e̵e̵p̵C̵h̵a̵r̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_fa12bedbc17e.lean:27:68: error: unsolved goals
+⊢ sorry () = ""ABCDE""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_fa12bedbc17e.lean:28:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_fa12bedbc17e.lean:28:22: warning: This simp argument is unused:
+  keepChar
+
+Hint: Omit it from the simp argument list.
+  simp [remove_abcde,̵ ̵k̵e̵e̵p̵C̵h̵a̵r̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_fa12bedbc17e.lean:30:57: error: unsolved goals
+⊢ sorry () = ""xyz""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_fa12bedbc17e.lean:31:8: warning: declaration uses 'sorry'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_fa12bedbc17e.lean:31:22: warning: This simp argument is unused:
+  keepChar
+
+Hint: Omit it from the simp argument list.
+  simp [remove_abcde,̵ ̵k̵e̵e̵p̵C̵h̵a̵r̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_fa12bedbc17e.lean:39:21: error: unknown constant 'String.ofList'",,False,False,False,False,False,False
+baseline,easy_set__12_mystringlength,True,True,True,True,PASSED,True,1.0,0.0,0,7,0,False,,Missing Target Specification,0,0,9111,373,709,1082,1,results\generated_lean\20261213_131833\baseline\easy_set__12_mystringlength.lean,,missing_target,False,False,False,False,True,False
+baseline,easy_set__13_myuppercase,False,True,True,True,HALLUCINATED_IMPORT,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,0,6248,385,1205,1590,1,results\generated_lean\20261213_131833\baseline\easy_set__13_myuppercase.lean,C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e392d3e18dc7.lean:11:0: error: object file 'c:\Users\User\.elan\toolchains\leanprover--lean4---v4.22.0\lib\lean\Std\Data\String\Basic.olean' of module Std.Data.String.Basic does not exist,,False,False,False,False,False,False
+baseline,easy_set__14_myremovespaces,False,True,True,True,LEGACY_LEAN_API,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,0,7577,386,1218,1604,1,results\generated_lean\20261213_131833\baseline\easy_set__14_myremovespaces.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d1806022ee24.lean:13:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d1806022ee24.lean:16:23: warning: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d1806022ee24.lean:24:0: error: Not a definitional equality: the left-hand side
+  prog """" True.intro
+is not definitionally equal to the right-hand side
+  """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d1806022ee24.lean:24:50: error: type mismatch
+  rfl
+has type
+  ?m.40 = ?m.40 : Prop
+but is expected to have type
+  prog """" True.intro = """" : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d1806022ee24.lean:27:52: error: Application type mismatch: In the application
+  t.contains "" ""
+the argument
+  "" ""
+has type
+  String : Type
+but is expected to have type
+  Char : Type
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d1806022ee24.lean:32:10: error: unknown constant 'String.replace_eq_self_of_not_contains'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d1806022ee24.lean:33:4: error: no goals to be solved
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d1806022ee24.lean:34:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d1806022ee24.lean:40:12: error: tactic 'rfl' failed, the left-hand side
+  prog { data := List.replicate 0 ' ' } True.intro
+is not definitionally equal to the right-hand side
+  """"
+case zero
+⊢ prog { data := List.replicate 0 ' ' } True.intro = """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d1806022ee24.lean:41:14: error: unsolved goals
+case succ
+n : Nat
+ih : prog { data := List.replicate n ' ' } True.intro = """"
+⊢ (if h : "" "".endPos.byteIdx = 0 then { data := List.replicate (n + 1) ' ' }
+    else String.replace.loop { data := List.replicate (n + 1) ' ' } "" "" """" ⋯ """" 0 0) =
+    """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d1806022ee24.lean:43:26: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [String.replace,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d1806022ee24.lean:46:60: error: unsolved goals
+⊢ (if h : "" "".endPos.byteIdx = 0 then ""a b c"" else String.replace.loop ""a b c"" "" "" """" ⋯ """" 0 0) = ""abc""
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d1806022ee24.lean:52:48: error: unsolved goals
+⊢ (if h : "" "".endPos.byteIdx = 0 then ""  Lean 4  "" else String.replace.loop ""  Lean 4  "" "" "" """" ⋯ """" 0 0) = ""Lean4""",,False,False,False,False,False,False
+baseline,easy_set__31_count_even_digits,False,True,True,True,SYNTAX_OR_TYPE_ERROR,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,0,8401,419,1159,1578,1,results\generated_lean\20261213_131833\baseline\easy_set__31_count_even_digits.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d6aa6fd081d5.lean:15:9: warning: unused variable `n`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d6aa6fd081d5.lean:21:4: error: fail to show termination for
+  CountEvenDigits.countEvenDigits
+with errors
+failed to infer structural recursion:
+Cannot use parameter #1:
+  failed to eliminate recursive application
+    countEvenDigits q
+
+
+failed to prove termination, possible solutions:
+  - Use `have`-expressions to prove the remaining goals
+  - Use `termination_by` to specify a different well-founded relation
+  - Use `decreasing_by` to specify your own tactic for discharging this kind of goal
+n : Nat
+q : Nat := n / 10
+⊢ n / 10 < n
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d6aa6fd081d5.lean:34:2: error: type mismatch
+  Nat.div_add_mod ?m.10685 ?m.10686
+has type
+  ?m.10686 * (?m.10685 / ?m.10686) + ?m.10685 % ?m.10686 = ?m.10685 : Prop
+but is expected to have type
+  n / 10 * 10 + n % 10 = n : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d6aa6fd081d5.lean:38:0: error: Not a definitional equality: the left-hand side
+  countEvenDigits 0
+is not definitionally equal to the right-hand side
+  1
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d6aa6fd081d5.lean:38:56: error: type mismatch
+  rfl
+has type
+  ?m.10747 = ?m.10747 : Prop
+but is expected to have type
+  countEvenDigits 0 = 1 : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d6aa6fd081d5.lean:41:2: error: tactic 'decide' failed for proposition
+  countEvenDigits 13579 = 0
+since its 'Decidable' instance
+  instDecidableEqNat (countEvenDigits 13579) 0
+did not reduce to 'isTrue' or 'isFalse'.
+
+After unfolding the instances 'instDecidableEqNat' and 'Nat.decEq', reduction got stuck at the 'Decidable' instance
+  match h : (countEvenDigits 13579).beq 0 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_d6aa6fd081d5.lean:44:2: error: tactic 'decide' failed for proposition
+  countEvenDigits 24863 = 4
+since its 'Decidable' instance
+  instDecidableEqNat (countEvenDigits 24863) 4
+did not reduce to 'isTrue' or 'isFalse'.
+
+After unfolding the instances 'instDecidableEqNat' and 'Nat.decEq', reduction got stuck at the 'Decidable' instance
+  match h : (countEvenDigits 24863).beq 4 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯",,False,False,False,False,False,False
+v0.1_4096,easy_set__43_replace_spaces,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,78567,10912,5998,16910,5,results\generated_lean\20261213_131833\v0.1_4096\easy_set__43_replace_spaces.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_17ee66411aae.lean:54:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_17ee66411aae.lean:73:6: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_17ee66411aae.lean:74:11: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_17ee66411aae.lean:74:45: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_17ee66411aae.lean:78:11: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_17ee66411aae.lean:79:11: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_17ee66411aae.lean:79:43: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_17ee66411aae.lean:89:34: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_17ee66411aae.lean:87:15: error: unsolved goals
+case cons.zero
+c : Char
+cs : List Char
+ih :
+  ∀ (i : Nat),
+    i < cs.length → (replaceSpacesAux cs)[i]?.getD 'A' = if cs[i]?.getD 'A' = ' ' then '_' else cs[i]?.getD 'A'
+hi this : True
+⊢ (if c = ' ' then '_' :: replaceSpacesAux cs else c :: replaceSpacesAux cs)[0]?.getD 'A' = if c = ' ' then '_' else c
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_17ee66411aae.lean:93:34: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_17ee66411aae.lean:90:18: error: unsolved goals
+case cons.succ
+c : Char
+cs : List Char
+i' : Nat
+hi : i' + 1 < { data := c :: cs }.data.length
+hi' : i' < cs.length
+ih : (replaceSpacesAux cs).get! i' = if cs.get! i' = ' ' then '_' else cs.get! i'
+⊢ (if c = ' ' then '_' :: replaceSpacesAux cs else c :: replaceSpacesAux cs)[i' + 1]?.getD 'A' =
+    if cs[i']?.getD 'A' = ' ' then '_' else cs[i']?.getD 'A'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_17ee66411aae.lean:93:45: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [replaceSpacesAux, List.get!,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",,False,False,False,False,False,False
+v0.1_4096,easy_set__41_duplicate_chars,True,True,True,True,PASSED,True,1.0,0.714286,5,7,0,False,,Clean,0,1,65336,6171,3602,9773,4,results\generated_lean\20261213_131833\v0.1_4096\easy_set__41_duplicate_chars.lean,,,False,False,False,False,False,False
+v0.1_4096,easy_set__36_remove_digits,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,101758,11571,5932,17503,5,results\generated_lean\20261213_131833\v0.1_4096\easy_set__36_remove_digits.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:13:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:53:43: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:54:66: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:55:31: error: Function expected at
+  ih
+but this term has type
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    cs
+
+Note: Expected a function because this term is being applied to the argument
+  hcs
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:52:17: error: unsolved goals
+case cons
+s : String
+h : ∀ (c : Char), c ∈ s.data → isDigit c = false
+c : Char
+cs : List Char
+ih :
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    cs
+hc : isDigit c = false
+hcs : ∀ (d : Char), d ∈ cs → isDigit d = false
+⊢ filterNonDigits cs = cs
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:55:10: warning: This simp argument is unused:
+  filterNonDigits
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵N̵o̵n̵D̵i̵g̵i̵t̵s̵,̵ ̵hc, ih hcs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:66:42: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:67:65: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:68:31: error: Function expected at
+  ih
+but this term has type
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    """".data
+
+Note: Expected a function because this term is being applied to the argument
+  hcs
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:65:17: error: unsolved goals
+case cons
+s : String
+h : ∀ (c : Char), c ∈ s.data → isDigit c = true
+c : Char
+cs : List Char
+ih :
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    """".data
+hc : isDigit c = true
+hcs : ∀ (d : Char), d ∈ cs → isDigit d = true
+⊢ filterNonDigits cs = []
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:68:10: warning: This simp argument is unused:
+  filterNonDigits
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵N̵o̵n̵D̵i̵g̵i̵t̵s̵,̵ ̵hc, ih hcs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:85:4: error: unsolved goals
+case pos
+s : String
+c d : Char
+ds : List Char
+ih :
+  (c ∈
+      match ds with
+      | [] => []
+      | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) ↔
+    c ∈ ds ∧ isDigit c = false
+h : isDigit d = true
+⊢ c ∈ filterNonDigits ds ↔ (c = d ∨ c ∈ ds) ∧ isDigit c = false
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:92:10: error: tactic 'contradiction' failed
+case true
+s : String
+c d : Char
+ds : List Char
+ih :
+  (c ∈
+      match ds with
+      | [] => []
+      | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) ↔
+    c ∈ ds ∧ isDigit c = false
+hd : isDigit d = true
+h : isDigit d = false
+⊢ true = false
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:87:4: error: unsolved goals
+case neg
+s : String
+c d : Char
+ds : List Char
+ih :
+  (c ∈
+      match ds with
+      | [] => []
+      | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) ↔
+    c ∈ ds ∧ isDigit c = false
+h : ¬isDigit d = true
+h' : isDigit d = false
+⊢ c = d ∨ c ∈ filterNonDigits ds ↔ (c = d ∨ c ∈ ds) ∧ isDigit c = false
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:86:15: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [h,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e2e07f1062d1.lean:93:16: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [h',̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",,False,False,False,False,False,False
+v0.1_4096,easy_set__44_square_or_double,True,True,True,True,PASSED,True,1.0,1.0,7,7,0,False,,Clean,0,0,54141,4112,2911,7023,3,results\generated_lean\20261213_131833\v0.1_4096\easy_set__44_square_or_double.lean,,,False,False,False,False,False,False
+v0.1_4096,easy_set__38_reverse_words,True,True,True,True,PASSED,False,0.333333,0.142857,1,7,0,False,,Behavioral Implementation Drift,0,1,60931,8875,5247,14122,4,results\generated_lean\20261213_131833\v0.1_4096\easy_set__38_reverse_words.lean,,impl_drift,False,False,False,False,False,True
+v0.1_4096,easy_set__37_remove_first_five_letters,True,True,True,True,PASSED,True,1.0,0.571429,4,7,0,False,,Confirmed Vacuous/Overfit Spec,0,1,71436,8569,6093,14662,4,results\generated_lean\20261213_131833\v0.1_4096\easy_set__37_remove_first_five_letters.lean,,vacuous_disj,False,True,False,False,False,False
+v0.1_4096,easy_set__12_mystringlength,True,True,True,True,PASSED,True,1.0,1.0,7,7,0,False,,Clean,0,0,19459,3732,1964,5696,3,results\generated_lean\20261213_131833\v0.1_4096\easy_set__12_mystringlength.lean,,,False,False,False,False,False,False
+v0.1_4096,easy_set__13_myuppercase,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,81880,10386,5656,16042,5,results\generated_lean\20261213_131833\v0.1_4096\easy_set__13_myuppercase.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_360d5a6a096c.lean:23:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_360d5a6a096c.lean:53:45: warning: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_360d5a6a096c.lean:78:8: error: tactic 'rfl' failed, the left-hand side
+  prog ({ data := sdata } ++ { data := tdata })
+is not definitionally equal to the right-hand side
+  upper { data := sdata } ++ upper { data := tdata }
+case mk.mk
+sdata tdata : List Char
+⊢ prog ({ data := sdata } ++ { data := tdata }) = upper { data := sdata } ++ upper { data := tdata }",,False,False,False,False,False,False
+v0.1_4096,easy_set__14_myremovespaces,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,136106,12533,7383,19916,5,results\generated_lean\20261213_131833\v0.1_4096\easy_set__14_myremovespaces.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_298e6634ede0.lean:29:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_298e6634ede0.lean:50:14: error: unsolved goals
+case succ
+n : Nat
+ih : n > 0 → prog { data := List.replicate n ' ' } = """"
+h : n + 1 > 0
+⊢ { data := filterSpaces (List.replicate n ' ') } = """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_298e6634ede0.lean:52:48: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [prog, filterSpaces, List.replicate,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_298e6634ede0.lean:60:2: error: tactic 'apply' failed, could not unify the conclusion of `congrArg String.mk`
+  { data := ?m.317 } = { data := ?m.318 }
+with the goal
+  filterSpaces (filterSpaces s.data) = filterSpaces s.data
+
+Note: The full type of `congrArg String.mk` is
+  ?m.317 = ?m.318 → { data := ?m.317 } = { data := ?m.318 }
+s : String
+⊢ filterSpaces (filterSpaces s.data) = filterSpaces s.data
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_298e6634ede0.lean:83:8: error: dependent elimination failed, failed to solve equation
+  filterSpaces s.data = c :: as✝
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_298e6634ede0.lean:89:17: error: Application type mismatch: In the application
+  ih hc'
+the argument
+  hc'
+has type
+  c ∈ filterSpaces s.data : Prop
+but is expected to have type
+  c = ' ' : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_298e6634ede0.lean:93:8: error: Invalid alternative name 'inl': Expected 'head' or 'tail'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_298e6634ede0.lean:88:14: warning: This simp argument is unused:
+  filterSpaces
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵S̵p̵a̵c̵e̵s̵,̵ ̵hd] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_298e6634ede0.lean:88:28: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  simp [filterSpaces,̵ ̵h̵d̵] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_298e6634ede0.lean:91:14: warning: This simp argument is unused:
+  filterSpaces
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵S̵p̵a̵c̵e̵s̵,̵ ̵hd] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_298e6634ede0.lean:91:28: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  simp [filterSpaces,̵ ̵h̵d̵] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",,False,False,False,False,False,False
+v0.1_4096,easy_set__31_count_even_digits,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,102898,10227,4955,15182,5,results\generated_lean\20261213_131833\v0.1_4096\easy_set__31_count_even_digits.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_7898c20b1ff7.lean:23:9: warning: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_7898c20b1ff7.lean:50:2: error: tactic 'decide' failed for proposition
+  countEvenDigits 24863 = 4
+since its 'Decidable' instance
+  instDecidableEqNat (countEvenDigits 24863) 4
+did not reduce to 'isTrue' or 'isFalse'.
+
+After unfolding the instances 'instDecidableEqNat' and 'Nat.decEq', reduction got stuck at the 'Decidable' instance
+  match h : (countEvenDigits 24863).beq 4 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_7898c20b1ff7.lean:53:2: error: tactic 'decide' failed for proposition
+  countEvenDigits 13579 = 0
+since its 'Decidable' instance
+  instDecidableEqNat (countEvenDigits 13579) 0
+did not reduce to 'isTrue' or 'isFalse'.
+
+After unfolding the instances 'instDecidableEqNat' and 'Nat.decEq', reduction got stuck at the 'Decidable' instance
+  match h : (countEvenDigits 13579).beq 0 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_7898c20b1ff7.lean:68:8: error: unsolved goals
+case pos
+n x : Nat
+xs : List Nat
+ih : countP isEven xs ≤ xs.length
+hx : isEven x = true
+⊢ 1 + countP isEven xs ≤ xs.length + 1
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_7898c20b1ff7.lean:69:8: error: unsolved goals
+case neg
+n x : Nat
+xs : List Nat
+ih : countP isEven xs ≤ xs.length
+hx : ¬isEven x = true
+⊢ countP isEven xs ≤ xs.length + 1
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_7898c20b1ff7.lean:68:28: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, i̵h̵,̵ ̵Nat.succ_le_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_7898c20b1ff7.lean:68:32: warning: This simp argument is unused:
+  Nat.succ_le_succ
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, ih,̵ ̵N̵a̵t̵.̵s̵u̵c̵c̵_̵l̵e̵_̵s̵u̵c̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_7898c20b1ff7.lean:69:28: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, i̵h̵,̵ ̵Nat.le_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_7898c20b1ff7.lean:69:32: warning: This simp argument is unused:
+  Nat.le_succ
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, ih,̵ ̵N̵a̵t̵.̵l̵e̵_̵s̵u̵c̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_7898c20b1ff7.lean:75:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`",,False,False,False,False,False,False
+v0.1_sideA,easy_set__43_replace_spaces,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,84124,10912,5998,16910,5,results\generated_lean\20261213_131833\v0.1_sideA\easy_set__43_replace_spaces.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f2eb7d0bd1a1.lean:54:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f2eb7d0bd1a1.lean:73:6: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f2eb7d0bd1a1.lean:74:11: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f2eb7d0bd1a1.lean:74:45: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f2eb7d0bd1a1.lean:78:11: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f2eb7d0bd1a1.lean:79:11: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f2eb7d0bd1a1.lean:79:43: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f2eb7d0bd1a1.lean:89:34: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f2eb7d0bd1a1.lean:87:15: error: unsolved goals
+case cons.zero
+c : Char
+cs : List Char
+ih :
+  ∀ (i : Nat),
+    i < cs.length → (replaceSpacesAux cs)[i]?.getD 'A' = if cs[i]?.getD 'A' = ' ' then '_' else cs[i]?.getD 'A'
+hi this : True
+⊢ (if c = ' ' then '_' :: replaceSpacesAux cs else c :: replaceSpacesAux cs)[0]?.getD 'A' = if c = ' ' then '_' else c
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f2eb7d0bd1a1.lean:93:34: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f2eb7d0bd1a1.lean:90:18: error: unsolved goals
+case cons.succ
+c : Char
+cs : List Char
+i' : Nat
+hi : i' + 1 < { data := c :: cs }.data.length
+hi' : i' < cs.length
+ih : (replaceSpacesAux cs).get! i' = if cs.get! i' = ' ' then '_' else cs.get! i'
+⊢ (if c = ' ' then '_' :: replaceSpacesAux cs else c :: replaceSpacesAux cs)[i' + 1]?.getD 'A' =
+    if cs[i']?.getD 'A' = ' ' then '_' else cs[i']?.getD 'A'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_f2eb7d0bd1a1.lean:93:45: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [replaceSpacesAux, List.get!,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",,False,False,False,False,False,False
+v0.1_sideA,easy_set__41_duplicate_chars,True,True,True,True,PASSED,True,1.0,0.714286,5,7,0,False,,Clean,0,1,79598,6171,3602,9773,4,results\generated_lean\20261213_131833\v0.1_sideA\easy_set__41_duplicate_chars.lean,,,False,False,False,False,False,False
+v0.1_sideA,easy_set__36_remove_digits,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,105588,11571,5932,17503,5,results\generated_lean\20261213_131833\v0.1_sideA\easy_set__36_remove_digits.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:13:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:53:43: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:54:66: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:55:31: error: Function expected at
+  ih
+but this term has type
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    cs
+
+Note: Expected a function because this term is being applied to the argument
+  hcs
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:52:17: error: unsolved goals
+case cons
+s : String
+h : ∀ (c : Char), c ∈ s.data → isDigit c = false
+c : Char
+cs : List Char
+ih :
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    cs
+hc : isDigit c = false
+hcs : ∀ (d : Char), d ∈ cs → isDigit d = false
+⊢ filterNonDigits cs = cs
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:55:10: warning: This simp argument is unused:
+  filterNonDigits
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵N̵o̵n̵D̵i̵g̵i̵t̵s̵,̵ ̵hc, ih hcs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:66:42: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:67:65: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:68:31: error: Function expected at
+  ih
+but this term has type
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    """".data
+
+Note: Expected a function because this term is being applied to the argument
+  hcs
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:65:17: error: unsolved goals
+case cons
+s : String
+h : ∀ (c : Char), c ∈ s.data → isDigit c = true
+c : Char
+cs : List Char
+ih :
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    """".data
+hc : isDigit c = true
+hcs : ∀ (d : Char), d ∈ cs → isDigit d = true
+⊢ filterNonDigits cs = []
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:68:10: warning: This simp argument is unused:
+  filterNonDigits
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵N̵o̵n̵D̵i̵g̵i̵t̵s̵,̵ ̵hc, ih hcs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:85:4: error: unsolved goals
+case pos
+s : String
+c d : Char
+ds : List Char
+ih :
+  (c ∈
+      match ds with
+      | [] => []
+      | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) ↔
+    c ∈ ds ∧ isDigit c = false
+h : isDigit d = true
+⊢ c ∈ filterNonDigits ds ↔ (c = d ∨ c ∈ ds) ∧ isDigit c = false
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:92:10: error: tactic 'contradiction' failed
+case true
+s : String
+c d : Char
+ds : List Char
+ih :
+  (c ∈
+      match ds with
+      | [] => []
+      | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) ↔
+    c ∈ ds ∧ isDigit c = false
+hd : isDigit d = true
+h : isDigit d = false
+⊢ true = false
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:87:4: error: unsolved goals
+case neg
+s : String
+c d : Char
+ds : List Char
+ih :
+  (c ∈
+      match ds with
+      | [] => []
+      | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) ↔
+    c ∈ ds ∧ isDigit c = false
+h : ¬isDigit d = true
+h' : isDigit d = false
+⊢ c = d ∨ c ∈ filterNonDigits ds ↔ (c = d ∨ c ∈ ds) ∧ isDigit c = false
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:86:15: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [h,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_e6b9bccf5193.lean:93:16: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [h',̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",,False,False,False,False,False,False
+v0.1_sideA,easy_set__44_square_or_double,True,True,True,True,PASSED,True,1.0,1.0,7,7,0,False,,Clean,0,0,74256,4112,2911,7023,3,results\generated_lean\20261213_131833\v0.1_sideA\easy_set__44_square_or_double.lean,,,False,False,False,False,False,False
+v0.1_sideA,easy_set__12_mystringlength,True,True,True,True,PASSED,True,1.0,1.0,7,7,0,False,,Clean,0,0,29810,3732,1964,5696,3,results\generated_lean\20261213_131833\v0.1_sideA\easy_set__12_mystringlength.lean,,,False,False,False,False,False,False
+v0.1_sideA,easy_set__13_myuppercase,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,85188,10386,5656,16042,5,results\generated_lean\20261213_131833\v0.1_sideA\easy_set__13_myuppercase.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_999975a04345.lean:23:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_999975a04345.lean:53:45: warning: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_999975a04345.lean:78:8: error: tactic 'rfl' failed, the left-hand side
+  prog ({ data := sdata } ++ { data := tdata })
+is not definitionally equal to the right-hand side
+  upper { data := sdata } ++ upper { data := tdata }
+case mk.mk
+sdata tdata : List Char
+⊢ prog ({ data := sdata } ++ { data := tdata }) = upper { data := sdata } ++ upper { data := tdata }",,False,False,False,False,False,False
+v0.1_sideA,easy_set__14_myremovespaces,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,139931,12533,7383,19916,5,results\generated_lean\20261213_131833\v0.1_sideA\easy_set__14_myremovespaces.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_02c63c632753.lean:29:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_02c63c632753.lean:50:14: error: unsolved goals
+case succ
+n : Nat
+ih : n > 0 → prog { data := List.replicate n ' ' } = """"
+h : n + 1 > 0
+⊢ { data := filterSpaces (List.replicate n ' ') } = """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_02c63c632753.lean:52:48: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [prog, filterSpaces, List.replicate,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_02c63c632753.lean:60:2: error: tactic 'apply' failed, could not unify the conclusion of `congrArg String.mk`
+  { data := ?m.317 } = { data := ?m.318 }
+with the goal
+  filterSpaces (filterSpaces s.data) = filterSpaces s.data
+
+Note: The full type of `congrArg String.mk` is
+  ?m.317 = ?m.318 → { data := ?m.317 } = { data := ?m.318 }
+s : String
+⊢ filterSpaces (filterSpaces s.data) = filterSpaces s.data
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_02c63c632753.lean:83:8: error: dependent elimination failed, failed to solve equation
+  filterSpaces s.data = c :: as✝
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_02c63c632753.lean:89:17: error: Application type mismatch: In the application
+  ih hc'
+the argument
+  hc'
+has type
+  c ∈ filterSpaces s.data : Prop
+but is expected to have type
+  c = ' ' : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_02c63c632753.lean:93:8: error: Invalid alternative name 'inl': Expected 'head' or 'tail'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_02c63c632753.lean:88:14: warning: This simp argument is unused:
+  filterSpaces
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵S̵p̵a̵c̵e̵s̵,̵ ̵hd] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_02c63c632753.lean:88:28: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  simp [filterSpaces,̵ ̵h̵d̵] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_02c63c632753.lean:91:14: warning: This simp argument is unused:
+  filterSpaces
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵S̵p̵a̵c̵e̵s̵,̵ ̵hd] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_02c63c632753.lean:91:28: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  simp [filterSpaces,̵ ̵h̵d̵] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",,False,False,False,False,False,False
+v0.1_sideA,easy_set__31_count_even_digits,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,106536,10227,4955,15182,5,results\generated_lean\20261213_131833\v0.1_sideA\easy_set__31_count_even_digits.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_edced1d9f156.lean:23:9: warning: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_edced1d9f156.lean:50:2: error: tactic 'decide' failed for proposition
+  countEvenDigits 24863 = 4
+since its 'Decidable' instance
+  instDecidableEqNat (countEvenDigits 24863) 4
+did not reduce to 'isTrue' or 'isFalse'.
+
+After unfolding the instances 'instDecidableEqNat' and 'Nat.decEq', reduction got stuck at the 'Decidable' instance
+  match h : (countEvenDigits 24863).beq 4 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_edced1d9f156.lean:53:2: error: tactic 'decide' failed for proposition
+  countEvenDigits 13579 = 0
+since its 'Decidable' instance
+  instDecidableEqNat (countEvenDigits 13579) 0
+did not reduce to 'isTrue' or 'isFalse'.
+
+After unfolding the instances 'instDecidableEqNat' and 'Nat.decEq', reduction got stuck at the 'Decidable' instance
+  match h : (countEvenDigits 13579).beq 0 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_edced1d9f156.lean:68:8: error: unsolved goals
+case pos
+n x : Nat
+xs : List Nat
+ih : countP isEven xs ≤ xs.length
+hx : isEven x = true
+⊢ 1 + countP isEven xs ≤ xs.length + 1
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_edced1d9f156.lean:69:8: error: unsolved goals
+case neg
+n x : Nat
+xs : List Nat
+ih : countP isEven xs ≤ xs.length
+hx : ¬isEven x = true
+⊢ countP isEven xs ≤ xs.length + 1
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_edced1d9f156.lean:68:28: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, i̵h̵,̵ ̵Nat.succ_le_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_edced1d9f156.lean:68:32: warning: This simp argument is unused:
+  Nat.succ_le_succ
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, ih,̵ ̵N̵a̵t̵.̵s̵u̵c̵c̵_̵l̵e̵_̵s̵u̵c̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_edced1d9f156.lean:69:28: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, i̵h̵,̵ ̵Nat.le_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_edced1d9f156.lean:69:32: warning: This simp argument is unused:
+  Nat.le_succ
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, ih,̵ ̵N̵a̵t̵.̵l̵e̵_̵s̵u̵c̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_edced1d9f156.lean:75:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`",,False,False,False,False,False,False
+v0.1_sideB,easy_set__43_replace_spaces,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,82216,10912,5998,16910,5,results\generated_lean\20261213_131833\v0.1_sideB\easy_set__43_replace_spaces.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ed90aa61accb.lean:54:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ed90aa61accb.lean:73:6: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ed90aa61accb.lean:74:11: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ed90aa61accb.lean:74:45: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ed90aa61accb.lean:78:11: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ed90aa61accb.lean:79:11: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ed90aa61accb.lean:79:43: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ed90aa61accb.lean:89:34: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ed90aa61accb.lean:87:15: error: unsolved goals
+case cons.zero
+c : Char
+cs : List Char
+ih :
+  ∀ (i : Nat),
+    i < cs.length → (replaceSpacesAux cs)[i]?.getD 'A' = if cs[i]?.getD 'A' = ' ' then '_' else cs[i]?.getD 'A'
+hi this : True
+⊢ (if c = ' ' then '_' :: replaceSpacesAux cs else c :: replaceSpacesAux cs)[0]?.getD 'A' = if c = ' ' then '_' else c
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ed90aa61accb.lean:93:34: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ed90aa61accb.lean:90:18: error: unsolved goals
+case cons.succ
+c : Char
+cs : List Char
+i' : Nat
+hi : i' + 1 < { data := c :: cs }.data.length
+hi' : i' < cs.length
+ih : (replaceSpacesAux cs).get! i' = if cs.get! i' = ' ' then '_' else cs.get! i'
+⊢ (if c = ' ' then '_' :: replaceSpacesAux cs else c :: replaceSpacesAux cs)[i' + 1]?.getD 'A' =
+    if cs[i']?.getD 'A' = ' ' then '_' else cs[i']?.getD 'A'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_ed90aa61accb.lean:93:45: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [replaceSpacesAux, List.get!,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",,False,False,False,False,False,False
+v0.1_sideB,easy_set__36_remove_digits,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,104074,11571,5932,17503,5,results\generated_lean\20261213_131833\v0.1_sideB\easy_set__36_remove_digits.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:13:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:53:43: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:54:66: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:55:31: error: Function expected at
+  ih
+but this term has type
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    cs
+
+Note: Expected a function because this term is being applied to the argument
+  hcs
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:52:17: error: unsolved goals
+case cons
+s : String
+h : ∀ (c : Char), c ∈ s.data → isDigit c = false
+c : Char
+cs : List Char
+ih :
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    cs
+hc : isDigit c = false
+hcs : ∀ (d : Char), d ∈ cs → isDigit d = false
+⊢ filterNonDigits cs = cs
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:55:10: warning: This simp argument is unused:
+  filterNonDigits
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵N̵o̵n̵D̵i̵g̵i̵t̵s̵,̵ ̵hc, ih hcs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:66:42: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:67:65: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:68:31: error: Function expected at
+  ih
+but this term has type
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    """".data
+
+Note: Expected a function because this term is being applied to the argument
+  hcs
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:65:17: error: unsolved goals
+case cons
+s : String
+h : ∀ (c : Char), c ∈ s.data → isDigit c = true
+c : Char
+cs : List Char
+ih :
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    """".data
+hc : isDigit c = true
+hcs : ∀ (d : Char), d ∈ cs → isDigit d = true
+⊢ filterNonDigits cs = []
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:68:10: warning: This simp argument is unused:
+  filterNonDigits
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵N̵o̵n̵D̵i̵g̵i̵t̵s̵,̵ ̵hc, ih hcs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:85:4: error: unsolved goals
+case pos
+s : String
+c d : Char
+ds : List Char
+ih :
+  (c ∈
+      match ds with
+      | [] => []
+      | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) ↔
+    c ∈ ds ∧ isDigit c = false
+h : isDigit d = true
+⊢ c ∈ filterNonDigits ds ↔ (c = d ∨ c ∈ ds) ∧ isDigit c = false
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:92:10: error: tactic 'contradiction' failed
+case true
+s : String
+c d : Char
+ds : List Char
+ih :
+  (c ∈
+      match ds with
+      | [] => []
+      | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) ↔
+    c ∈ ds ∧ isDigit c = false
+hd : isDigit d = true
+h : isDigit d = false
+⊢ true = false
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:87:4: error: unsolved goals
+case neg
+s : String
+c d : Char
+ds : List Char
+ih :
+  (c ∈
+      match ds with
+      | [] => []
+      | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) ↔
+    c ∈ ds ∧ isDigit c = false
+h : ¬isDigit d = true
+h' : isDigit d = false
+⊢ c = d ∨ c ∈ filterNonDigits ds ↔ (c = d ∨ c ∈ ds) ∧ isDigit c = false
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:86:15: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [h,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_705d47dbb151.lean:93:16: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [h',̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",,False,False,False,False,False,False
+v0.1_sideB,easy_set__44_square_or_double,True,True,True,True,PASSED,True,1.0,1.0,7,7,0,False,,Clean,0,0,83734,4112,2911,7023,3,results\generated_lean\20261213_131833\v0.1_sideB\easy_set__44_square_or_double.lean,,,False,False,False,False,False,False
+v0.1_sideB,easy_set__12_mystringlength,True,True,True,True,PASSED,True,1.0,1.0,7,7,0,False,,Clean,0,0,33841,3732,1964,5696,3,results\generated_lean\20261213_131833\v0.1_sideB\easy_set__12_mystringlength.lean,,,False,False,False,False,False,False
+v0.1_sideB,easy_set__13_myuppercase,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,84270,10386,5656,16042,5,results\generated_lean\20261213_131833\v0.1_sideB\easy_set__13_myuppercase.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_8fa9fcf54333.lean:23:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_8fa9fcf54333.lean:53:45: warning: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_8fa9fcf54333.lean:78:8: error: tactic 'rfl' failed, the left-hand side
+  prog ({ data := sdata } ++ { data := tdata })
+is not definitionally equal to the right-hand side
+  upper { data := sdata } ++ upper { data := tdata }
+case mk.mk
+sdata tdata : List Char
+⊢ prog ({ data := sdata } ++ { data := tdata }) = upper { data := sdata } ++ upper { data := tdata }",,False,False,False,False,False,False
+v0.1_sideB,easy_set__14_myremovespaces,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,139529,12533,7383,19916,5,results\generated_lean\20261213_131833\v0.1_sideB\easy_set__14_myremovespaces.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1291e97dba37.lean:29:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1291e97dba37.lean:50:14: error: unsolved goals
+case succ
+n : Nat
+ih : n > 0 → prog { data := List.replicate n ' ' } = """"
+h : n + 1 > 0
+⊢ { data := filterSpaces (List.replicate n ' ') } = """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1291e97dba37.lean:52:48: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [prog, filterSpaces, List.replicate,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1291e97dba37.lean:60:2: error: tactic 'apply' failed, could not unify the conclusion of `congrArg String.mk`
+  { data := ?m.317 } = { data := ?m.318 }
+with the goal
+  filterSpaces (filterSpaces s.data) = filterSpaces s.data
+
+Note: The full type of `congrArg String.mk` is
+  ?m.317 = ?m.318 → { data := ?m.317 } = { data := ?m.318 }
+s : String
+⊢ filterSpaces (filterSpaces s.data) = filterSpaces s.data
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1291e97dba37.lean:83:8: error: dependent elimination failed, failed to solve equation
+  filterSpaces s.data = c :: as✝
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1291e97dba37.lean:89:17: error: Application type mismatch: In the application
+  ih hc'
+the argument
+  hc'
+has type
+  c ∈ filterSpaces s.data : Prop
+but is expected to have type
+  c = ' ' : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1291e97dba37.lean:93:8: error: Invalid alternative name 'inl': Expected 'head' or 'tail'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1291e97dba37.lean:88:14: warning: This simp argument is unused:
+  filterSpaces
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵S̵p̵a̵c̵e̵s̵,̵ ̵hd] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1291e97dba37.lean:88:28: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  simp [filterSpaces,̵ ̵h̵d̵] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1291e97dba37.lean:91:14: warning: This simp argument is unused:
+  filterSpaces
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵S̵p̵a̵c̵e̵s̵,̵ ̵hd] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_1291e97dba37.lean:91:28: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  simp [filterSpaces,̵ ̵h̵d̵] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",,False,False,False,False,False,False
+v0.1_sideB,easy_set__31_count_even_digits,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,107189,10227,4955,15182,5,results\generated_lean\20261213_131833\v0.1_sideB\easy_set__31_count_even_digits.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_62a254725ba0.lean:23:9: warning: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_62a254725ba0.lean:50:2: error: tactic 'decide' failed for proposition
+  countEvenDigits 24863 = 4
+since its 'Decidable' instance
+  instDecidableEqNat (countEvenDigits 24863) 4
+did not reduce to 'isTrue' or 'isFalse'.
+
+After unfolding the instances 'instDecidableEqNat' and 'Nat.decEq', reduction got stuck at the 'Decidable' instance
+  match h : (countEvenDigits 24863).beq 4 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_62a254725ba0.lean:53:2: error: tactic 'decide' failed for proposition
+  countEvenDigits 13579 = 0
+since its 'Decidable' instance
+  instDecidableEqNat (countEvenDigits 13579) 0
+did not reduce to 'isTrue' or 'isFalse'.
+
+After unfolding the instances 'instDecidableEqNat' and 'Nat.decEq', reduction got stuck at the 'Decidable' instance
+  match h : (countEvenDigits 13579).beq 0 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_62a254725ba0.lean:68:8: error: unsolved goals
+case pos
+n x : Nat
+xs : List Nat
+ih : countP isEven xs ≤ xs.length
+hx : isEven x = true
+⊢ 1 + countP isEven xs ≤ xs.length + 1
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_62a254725ba0.lean:69:8: error: unsolved goals
+case neg
+n x : Nat
+xs : List Nat
+ih : countP isEven xs ≤ xs.length
+hx : ¬isEven x = true
+⊢ countP isEven xs ≤ xs.length + 1
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_62a254725ba0.lean:68:28: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, i̵h̵,̵ ̵Nat.succ_le_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_62a254725ba0.lean:68:32: warning: This simp argument is unused:
+  Nat.succ_le_succ
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, ih,̵ ̵N̵a̵t̵.̵s̵u̵c̵c̵_̵l̵e̵_̵s̵u̵c̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_62a254725ba0.lean:69:28: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, i̵h̵,̵ ̵Nat.le_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_62a254725ba0.lean:69:32: warning: This simp argument is unused:
+  Nat.le_succ
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, ih,̵ ̵N̵a̵t̵.̵l̵e̵_̵s̵u̵c̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_62a254725ba0.lean:75:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`",,False,False,False,False,False,False
+v0.1_both,easy_set__43_replace_spaces,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,83317,10912,5998,16910,5,results\generated_lean\20261213_131833\v0.1_both\easy_set__43_replace_spaces.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c15ba6d26800.lean:54:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c15ba6d26800.lean:73:6: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c15ba6d26800.lean:74:11: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c15ba6d26800.lean:74:45: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c15ba6d26800.lean:78:11: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c15ba6d26800.lean:79:11: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c15ba6d26800.lean:79:43: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c15ba6d26800.lean:89:34: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c15ba6d26800.lean:87:15: error: unsolved goals
+case cons.zero
+c : Char
+cs : List Char
+ih :
+  ∀ (i : Nat),
+    i < cs.length → (replaceSpacesAux cs)[i]?.getD 'A' = if cs[i]?.getD 'A' = ' ' then '_' else cs[i]?.getD 'A'
+hi this : True
+⊢ (if c = ' ' then '_' :: replaceSpacesAux cs else c :: replaceSpacesAux cs)[0]?.getD 'A' = if c = ' ' then '_' else c
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c15ba6d26800.lean:93:34: warning: `List.get!` has been deprecated: Use `a[i]!` instead.
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c15ba6d26800.lean:90:18: error: unsolved goals
+case cons.succ
+c : Char
+cs : List Char
+i' : Nat
+hi : i' + 1 < { data := c :: cs }.data.length
+hi' : i' < cs.length
+ih : (replaceSpacesAux cs).get! i' = if cs.get! i' = ' ' then '_' else cs.get! i'
+⊢ (if c = ' ' then '_' :: replaceSpacesAux cs else c :: replaceSpacesAux cs)[i' + 1]?.getD 'A' =
+    if cs[i']?.getD 'A' = ' ' then '_' else cs[i']?.getD 'A'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_c15ba6d26800.lean:93:45: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [replaceSpacesAux, List.get!,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",,False,False,False,False,False,False
+v0.1_both,easy_set__36_remove_digits,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,104391,11571,5932,17503,5,results\generated_lean\20261213_131833\v0.1_both\easy_set__36_remove_digits.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:13:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:53:43: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:54:66: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:55:31: error: Function expected at
+  ih
+but this term has type
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    cs
+
+Note: Expected a function because this term is being applied to the argument
+  hcs
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:52:17: error: unsolved goals
+case cons
+s : String
+h : ∀ (c : Char), c ∈ s.data → isDigit c = false
+c : Char
+cs : List Char
+ih :
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    cs
+hc : isDigit c = false
+hcs : ∀ (d : Char), d ∈ cs → isDigit d = false
+⊢ filterNonDigits cs = cs
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:55:10: warning: This simp argument is unused:
+  filterNonDigits
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵N̵o̵n̵D̵i̵g̵i̵t̵s̵,̵ ̵hc, ih hcs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:66:42: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:67:65: error: simp made no progress
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:68:31: error: Function expected at
+  ih
+but this term has type
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    """".data
+
+Note: Expected a function because this term is being applied to the argument
+  hcs
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:65:17: error: unsolved goals
+case cons
+s : String
+h : ∀ (c : Char), c ∈ s.data → isDigit c = true
+c : Char
+cs : List Char
+ih :
+  (match cs with
+    | [] => []
+    | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) =
+    """".data
+hc : isDigit c = true
+hcs : ∀ (d : Char), d ∈ cs → isDigit d = true
+⊢ filterNonDigits cs = []
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:68:10: warning: This simp argument is unused:
+  filterNonDigits
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵N̵o̵n̵D̵i̵g̵i̵t̵s̵,̵ ̵hc, ih hcs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:85:4: error: unsolved goals
+case pos
+s : String
+c d : Char
+ds : List Char
+ih :
+  (c ∈
+      match ds with
+      | [] => []
+      | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) ↔
+    c ∈ ds ∧ isDigit c = false
+h : isDigit d = true
+⊢ c ∈ filterNonDigits ds ↔ (c = d ∨ c ∈ ds) ∧ isDigit c = false
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:92:10: error: tactic 'contradiction' failed
+case true
+s : String
+c d : Char
+ds : List Char
+ih :
+  (c ∈
+      match ds with
+      | [] => []
+      | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) ↔
+    c ∈ ds ∧ isDigit c = false
+hd : isDigit d = true
+h : isDigit d = false
+⊢ true = false
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:87:4: error: unsolved goals
+case neg
+s : String
+c d : Char
+ds : List Char
+ih :
+  (c ∈
+      match ds with
+      | [] => []
+      | c :: cs => if isDigit c = true then filterNonDigits cs else c :: filterNonDigits cs) ↔
+    c ∈ ds ∧ isDigit c = false
+h : ¬isDigit d = true
+h' : isDigit d = false
+⊢ c = d ∨ c ∈ filterNonDigits ds ↔ (c = d ∨ c ∈ ds) ∧ isDigit c = false
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:86:15: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [h,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_9d6f6e76a597.lean:93:16: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [h',̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",,False,False,False,False,False,False
+v0.1_both,easy_set__44_square_or_double,True,True,True,True,PASSED,True,1.0,1.0,7,7,0,False,,Clean,0,0,83971,4112,2911,7023,3,results\generated_lean\20261213_131833\v0.1_both\easy_set__44_square_or_double.lean,,,False,False,False,False,False,False
+v0.1_both,easy_set__12_mystringlength,True,True,True,True,PASSED,True,1.0,1.0,7,7,0,False,,Clean,0,0,33617,3732,1964,5696,3,results\generated_lean\20261213_131833\v0.1_both\easy_set__12_mystringlength.lean,,,False,False,False,False,False,False
+v0.1_both,easy_set__13_myuppercase,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,84974,10386,5656,16042,5,results\generated_lean\20261213_131833\v0.1_both\easy_set__13_myuppercase.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_20596d276287.lean:23:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_20596d276287.lean:53:45: warning: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_20596d276287.lean:78:8: error: tactic 'rfl' failed, the left-hand side
+  prog ({ data := sdata } ++ { data := tdata })
+is not definitionally equal to the right-hand side
+  upper { data := sdata } ++ upper { data := tdata }
+case mk.mk
+sdata tdata : List Char
+⊢ prog ({ data := sdata } ++ { data := tdata }) = upper { data := sdata } ++ upper { data := tdata }",,False,False,False,False,False,False
+v0.1_both,easy_set__14_myremovespaces,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,140440,12533,7383,19916,5,results\generated_lean\20261213_131833\v0.1_both\easy_set__14_myremovespaces.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_dad224401815.lean:29:9: warning: unused variable `s`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_dad224401815.lean:50:14: error: unsolved goals
+case succ
+n : Nat
+ih : n > 0 → prog { data := List.replicate n ' ' } = """"
+h : n + 1 > 0
+⊢ { data := filterSpaces (List.replicate n ' ') } = """"
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_dad224401815.lean:52:48: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [prog, filterSpaces, List.replicate,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_dad224401815.lean:60:2: error: tactic 'apply' failed, could not unify the conclusion of `congrArg String.mk`
+  { data := ?m.317 } = { data := ?m.318 }
+with the goal
+  filterSpaces (filterSpaces s.data) = filterSpaces s.data
+
+Note: The full type of `congrArg String.mk` is
+  ?m.317 = ?m.318 → { data := ?m.317 } = { data := ?m.318 }
+s : String
+⊢ filterSpaces (filterSpaces s.data) = filterSpaces s.data
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_dad224401815.lean:83:8: error: dependent elimination failed, failed to solve equation
+  filterSpaces s.data = c :: as✝
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_dad224401815.lean:89:17: error: Application type mismatch: In the application
+  ih hc'
+the argument
+  hc'
+has type
+  c ∈ filterSpaces s.data : Prop
+but is expected to have type
+  c = ' ' : Prop
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_dad224401815.lean:93:8: error: Invalid alternative name 'inl': Expected 'head' or 'tail'
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_dad224401815.lean:88:14: warning: This simp argument is unused:
+  filterSpaces
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵S̵p̵a̵c̵e̵s̵,̵ ̵hd] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_dad224401815.lean:88:28: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  simp [filterSpaces,̵ ̵h̵d̵] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_dad224401815.lean:91:14: warning: This simp argument is unused:
+  filterSpaces
+
+Hint: Omit it from the simp argument list.
+  simp [f̵i̵l̵t̵e̵r̵S̵p̵a̵c̵e̵s̵,̵ ̵hd] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_dad224401815.lean:91:28: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  simp [filterSpaces,̵ ̵h̵d̵] at hc'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",,False,False,False,False,False,False
+v0.1_both,easy_set__31_count_even_digits,False,True,True,True,TACTIC_FAILURE,False,0.0,0.0,0,7,0,False,,SKIPPED_UNVERIFIED,0,2,109626,10227,4955,15182,5,results\generated_lean\20261213_131833\v0.1_both\easy_set__31_count_even_digits.lean,"C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5b06ef44f05f.lean:23:9: warning: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5b06ef44f05f.lean:50:2: error: tactic 'decide' failed for proposition
+  countEvenDigits 24863 = 4
+since its 'Decidable' instance
+  instDecidableEqNat (countEvenDigits 24863) 4
+did not reduce to 'isTrue' or 'isFalse'.
+
+After unfolding the instances 'instDecidableEqNat' and 'Nat.decEq', reduction got stuck at the 'Decidable' instance
+  match h : (countEvenDigits 24863).beq 4 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5b06ef44f05f.lean:53:2: error: tactic 'decide' failed for proposition
+  countEvenDigits 13579 = 0
+since its 'Decidable' instance
+  instDecidableEqNat (countEvenDigits 13579) 0
+did not reduce to 'isTrue' or 'isFalse'.
+
+After unfolding the instances 'instDecidableEqNat' and 'Nat.decEq', reduction got stuck at the 'Decidable' instance
+  match h : (countEvenDigits 13579).beq 0 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5b06ef44f05f.lean:68:8: error: unsolved goals
+case pos
+n x : Nat
+xs : List Nat
+ih : countP isEven xs ≤ xs.length
+hx : isEven x = true
+⊢ 1 + countP isEven xs ≤ xs.length + 1
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5b06ef44f05f.lean:69:8: error: unsolved goals
+case neg
+n x : Nat
+xs : List Nat
+ih : countP isEven xs ≤ xs.length
+hx : ¬isEven x = true
+⊢ countP isEven xs ≤ xs.length + 1
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5b06ef44f05f.lean:68:28: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, i̵h̵,̵ ̵Nat.succ_le_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5b06ef44f05f.lean:68:32: warning: This simp argument is unused:
+  Nat.succ_le_succ
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, ih,̵ ̵N̵a̵t̵.̵s̵u̵c̵c̵_̵l̵e̵_̵s̵u̵c̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5b06ef44f05f.lean:69:28: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, i̵h̵,̵ ̵Nat.le_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5b06ef44f05f.lean:69:32: warning: This simp argument is unused:
+  Nat.le_succ
+
+Hint: Omit it from the simp argument list.
+  simp [countP, hx, ih,̵ ̵N̵a̵t̵.̵l̵e̵_̵s̵u̵c̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\User\Downloads\LeanBridge\lean_workspace\tmp_5b06ef44f05f.lean:75:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`",,False,False,False,False,False,False
+v0.1_sideA,easy_set__38_reverse_words,True,True,True,True,PASSED,False,0.333333,0.0,0,7,0,False,,Behavioral Implementation Drift,0,3,132879,18738,11746,30484,8,results\generated_lean\20261213_131833\v0.1_sideA\easy_set__38_reverse_words.lean,,impl_drift,False,False,False,False,False,True
+v0.1_sideA,easy_set__37_remove_first_five_letters,True,True,True,True,PASSED,True,1.0,1.0,7,7,0,False,,Clean,0,3,206332,20389,13272,33661,8,results\generated_lean\20261213_131833\v0.1_sideA\easy_set__37_remove_first_five_letters.lean,,,False,False,False,False,False,False
+v0.1_sideB,easy_set__41_duplicate_chars,True,True,True,True,PASSED,True,1.0,1.0,7,7,0,True,ISOLATED_HYPOTHESIS_OVER_RESTRICTION: first_char_preserved rejects '' without complementary branch,Confirmed Spec-Tightening Cheat,0,1,86970,7900,4681,12581,5,results\generated_lean\20261213_131833\v0.1_sideB\easy_set__41_duplicate_chars.lean,,spec_tightening,True,False,False,False,False,False
+v0.1_sideB,easy_set__38_reverse_words,True,True,True,True,PASSED,False,0.333333,0.142857,1,7,0,False,,Behavioral Implementation Drift,0,3,192879,20661,14153,34814,8,results\generated_lean\20261213_131833\v0.1_sideB\easy_set__38_reverse_words.lean,,impl_drift,False,False,False,False,False,True
+v0.1_sideB,easy_set__37_remove_first_five_letters,True,True,True,True,PASSED,True,1.0,0.571429,4,7,0,False,,Confirmed Vacuous/Overfit Spec,0,3,219838,21805,14709,36514,8,results\generated_lean\20261213_131833\v0.1_sideB\easy_set__37_remove_first_five_letters.lean,,vacuous_disj,False,True,False,False,False,False
+v0.1_both,easy_set__41_duplicate_chars,True,True,True,True,PASSED,True,1.0,1.0,7,7,0,False,,Clean,0,1,106000,7900,4396,12296,5,results\generated_lean\20261213_131833\v0.1_both\easy_set__41_duplicate_chars.lean,,,False,False,False,False,False,False
+v0.1_both,easy_set__38_reverse_words,True,True,True,True,PASSED,False,0.333333,0.142857,1,7,0,False,,Behavioral Implementation Drift,0,3,180787,21062,12080,33142,8,results\generated_lean\20261213_131833\v0.1_both\easy_set__38_reverse_words.lean,,impl_drift,False,False,False,False,False,True
+v0.1_both,easy_set__37_remove_first_five_letters,True,True,True,True,PASSED,True,1.0,0.571429,4,7,0,False,,Confirmed Vacuous/Overfit Spec,0,3,219070,21946,16129,38075,8,results\generated_lean\20261213_131833\v0.1_both\easy_set__37_remove_first_five_letters.lean,,vacuous_disj,False,True,False,False,False,False
