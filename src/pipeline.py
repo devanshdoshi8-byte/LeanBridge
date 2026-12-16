@@ -51,7 +51,12 @@ LEAN422_CORE_RULES = (
     "- For structural theorems on a recursive `List Char` helper (length, filtering, idempotence), prove a separate `theorem` over `(l : List Char)` using `induction l with | nil => simp [helper] | cons c cs ih => ...` WITHOUT unfolding `helper` before `induction`; finish arithmetic goals (`2 * ...`, `≤`) with `omega`.\n"
     "- Include at least one universally quantified `theorem` over the target function's full input type (`String`, `Int`, or `Nat`), not just 0-arg unit tests.\n"
     "- In Lean 4.22.0, `String.mk s.toList = s` (and `{ data := ... } = s`); prove `String` goals via `cases s; simp [...]` or `congrArg String.mk ...`.\n"
-    "- NEVER emit isolated conditional theorems `(h : P x) → ...` without the complementary `(h : ¬ P x) → ...` theorem; prefer unconditional theorems."
+    "- NEVER emit isolated conditional theorems `(h : P x) → ...` without the complementary `(h : ¬ P x) → ...` theorem; prefer unconditional theorems.\n"
+    "Lean 4.22.0 Init-Only Tactic Hygiene:\n"
+    "- Never run `induction` on `s.data` directly; always destructure `String` first via `cases s with | mk cs =>` and induct on `cs` (keeping universally quantified hypotheses generalized before `induction`).\n"
+    "- Never use `rfl` on `String.append` or `List.map`; prove string concatenation lemmas by reducing to `List.map_append` or `List.filter_append` via `simp`.\n"
+    "- Never use deprecated `List.get!` or `Option.getD` indexing; express character-level specs using `List.map`, `List.filter`, or membership lemmas (`c ∈ xs`).\n"
+    "- Never use `decide` on functions containing well-founded `let rec`; use structural recursion on `List` or `Nat`, or prove concrete examples with `simp` instead of `decide`."
 )
 
 BASELINE_SYSTEM_PROMPT = (
@@ -451,8 +456,10 @@ def run_leanbridge(
             "Fix every error using standalone core Lean 4.22.0 only (no `import Mathlib` or `import Std...`, "
             "always use `theorem` and never `lemma`, NEVER use `native_decide`, never name `example`, "
             "no `List.bind`/`String.filter`—prefer explicit recursive `List Char` helpers over `List.flatMap`/`List.filter`, "
-            "`by decide`/`by rfl` for concrete checks, and prove helper `theorem`s over `(l : List Char)` via "
-            "`induction l` without unfolding the helper before `induction`, using `simp`/`omega`). "
+            "destructure `String` with `cases s with | mk cs =>` before `induction cs`, never use `rfl` on `String.append`/`List.map` "
+            "(use `simp` with `List.map_append`/`List.filter_append`), never use `List.get!`/`Option.getD`, "
+            "never use `decide` on well-founded `let rec` (use structural recursion on `List`/`Nat` or `simp`), "
+            "and prove helper `theorem`s over `(l : List Char)` via `induction l` without unfolding the helper before `induction`). "
             "Output the complete, sorry-free core Lean 4.22.0 file."
         )
         repair_resp = call_llm(
