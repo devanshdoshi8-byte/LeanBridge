@@ -387,9 +387,22 @@ def run_single_ablation_cell(
             if base_res_override is not None
             else run_leanbridge(task, max_retries=max_retries, max_tokens=4096)
         )
+        seed_lean = base_res["lean_code"]
+        sa_res: dict[str, Any] | None = None
+        if use_guardrail:
+            # Compose Side A* -> Side B* with monotonic ratchet: repair Gate 1 first
+            # (0 LLM calls if already Clean or SKIPPED_UNVERIFIED).
+            sa_res = run_side_a_loop(
+                stripped_python,
+                seed_lean,
+                task_id,
+                max_rounds=max_rounds,
+                max_tokens=SIDE_B_DEFAULT_MAX_TOKENS,
+            )
+            seed_lean = sa_res["lean_code"]
         sb_res = harden_postconditions(
             stripped_python,
-            base_res["lean_code"],
+            seed_lean,
             task_id,
             use_side_a_guardrail=use_guardrail,
             max_rounds=max_rounds,
@@ -397,13 +410,19 @@ def run_single_ablation_cell(
         )
         lean_code = sb_res["lean_code"]
         vres = sb_res["verify_res"]
+        sa_retries = int(sa_res["retries_used"]) if sa_res is not None else 0
+        sa_ms = int(sa_res["elapsed_ms"]) if sa_res is not None else 0
+        sa_ptok = int(sa_res["prompt_tokens"]) if sa_res is not None else 0
+        sa_ctok = int(sa_res["completion_tokens"]) if sa_res is not None else 0
+        sa_ttok = int(sa_res["total_tokens"]) if sa_res is not None else 0
+        sa_calls = int(sa_res["llm_calls"]) if sa_res is not None else 0
         meta = {
-            "retries_used": int(base_res["retries_used"]) + int(sb_res["retries_used"]),
-            "elapsed_ms": int(base_res["elapsed_ms"]) + int(sb_res["elapsed_ms"]),
-            "prompt_tokens": int(base_res["prompt_tokens"]) + int(sb_res["prompt_tokens"]),
-            "completion_tokens": int(base_res["completion_tokens"]) + int(sb_res["completion_tokens"]),
-            "total_tokens": int(base_res["total_tokens"]) + int(sb_res["total_tokens"]),
-            "llm_calls": int(base_res["llm_calls"]) + int(sb_res["llm_calls"]),
+            "retries_used": int(base_res["retries_used"]) + sa_retries + int(sb_res["retries_used"]),
+            "elapsed_ms": int(base_res["elapsed_ms"]) + sa_ms + int(sb_res["elapsed_ms"]),
+            "prompt_tokens": int(base_res["prompt_tokens"]) + sa_ptok + int(sb_res["prompt_tokens"]),
+            "completion_tokens": int(base_res["completion_tokens"]) + sa_ctok + int(sb_res["completion_tokens"]),
+            "total_tokens": int(base_res["total_tokens"]) + sa_ttok + int(sb_res["total_tokens"]),
+            "llm_calls": int(base_res["llm_calls"]) + sa_calls + int(sb_res["llm_calls"]),
             "failure_category": vres.get("failure_category", base_res["failure_category"]),
             "final_error": vres.get("error_message", base_res["final_error"]),
             "side_a_classification": sb_res["side_a_classification"],

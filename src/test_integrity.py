@@ -21,6 +21,7 @@ try:
         _evaluate_inloop_mutants_and_helpers,
         _extract_stripped_python_info,
         _generate_inloop_mutants,
+        _should_accept_guarded_candidate,
         audit_preconditions,
         detect_helper_tautologies,
     )
@@ -36,6 +37,7 @@ except ImportError:
         _evaluate_inloop_mutants_and_helpers,
         _extract_stripped_python_info,
         _generate_inloop_mutants,
+        _should_accept_guarded_candidate,
         audit_preconditions,
         detect_helper_tautologies,
     )
@@ -576,6 +578,43 @@ theorem prog_spec (s : String) : (prog s).toList = s.toList.map Char.toUpper := 
     assert res["over_restrictive_false_spec"] is False, res
 
 
+def test_monotonic_candidate_ratchet(_tasks: dict[str, dict[str, Any]]) -> None:
+    clean_audit = {"passed": True, "classification": "Clean", "feedback_message": ""}
+    flagged_audit = {"passed": False, "classification": "Confirmed Vacuous/Overfit Spec", "feedback_message": "vacuous"}
+    cur_eval = {"tautology_detected": False, "surviving_mutants": ["m1"]}
+
+    ok_flag, _ = _should_accept_guarded_candidate(
+        clean_audit, cur_eval, flagged_audit, {"tautology_detected": False, "surviving_mutants": []}
+    )
+    assert ok_flag is False
+
+    ok_taut, _ = _should_accept_guarded_candidate(
+        clean_audit, cur_eval, clean_audit, {"tautology_detected": True, "surviving_mutants": []}
+    )
+    assert ok_taut is False
+
+    ok_lower, _ = _should_accept_guarded_candidate(
+        clean_audit, cur_eval, clean_audit, {"tautology_detected": False, "surviving_mutants": ["m1", "m2"]}
+    )
+    assert ok_lower is False
+
+    ok_tie, _ = _should_accept_guarded_candidate(
+        clean_audit, cur_eval, clean_audit, {"tautology_detected": False, "surviving_mutants": ["m1"]}
+    )
+    assert ok_tie is False
+
+    ok_better, _ = _should_accept_guarded_candidate(
+        clean_audit, cur_eval, clean_audit, {"tautology_detected": False, "surviving_mutants": []}
+    )
+    assert ok_better is True
+
+    ok_fix_flag, _ = _should_accept_guarded_candidate(
+        flagged_audit, {"tautology_detected": False, "surviving_mutants": ["m1", "m2", "m3"]},
+        clean_audit, {"tautology_detected": False, "surviving_mutants": ["m1"]}
+    )
+    assert ok_fix_flag is True
+
+
 def main() -> int:
     tasks = _load_tasks()
     tests: list[tuple[str, Callable[[dict[str, dict[str, Any]]], None]]] = [
@@ -595,6 +634,7 @@ def main() -> int:
         ("regression_b5_mutual_in_namespace", test_regression_b5_mutual_in_namespace),
         ("regression_e3_arrow_pre_prop", test_regression_e3_arrow_pre_prop),
         ("regression_g2_quantifier_arrow_with_spec", test_regression_g2_quantifier_arrow_with_spec),
+        ("monotonic_candidate_ratchet", test_monotonic_candidate_ratchet),
     ]
 
     all_passed = True

@@ -2308,6 +2308,51 @@ def detect_helper_tautologies(stripped_python: str, lean_code: str, task_id: str
 # ---------------------------------------------------------------------------
 
 
+def _should_accept_guarded_candidate(
+    cur_audit: dict[str, Any],
+    cur_eval: dict[str, Any],
+    cand_audit: dict[str, Any],
+    cand_eval: dict[str, Any],
+) -> tuple[bool, str]:
+    """Monotonic Candidate Ratchet for Side A*-guarded Side B* hardening.
+
+    Never overwrite a Clean, tautology-free candidate with a flagged,
+    tautological, or lower-mutant-kill rewrite.
+    """
+    if not cand_audit["passed"]:
+        return False, (
+            f"REJECTED PREVIOUS ATTEMPT ({cand_audit['classification']}): "
+            f"{cand_audit['feedback_message']}\n"
+        )
+
+    cur_clean = bool(cur_audit["passed"])
+    cur_taut = bool(cur_eval["tautology_detected"])
+    cand_taut = bool(cand_eval["tautology_detected"])
+    cur_surv = len(cur_eval["surviving_mutants"])
+    cand_surv = len(cand_eval["surviving_mutants"])
+
+    if cur_clean and not cur_taut:
+        if cand_taut:
+            return False, (
+                "REJECTED PREVIOUS ATTEMPT (Helper-Invasion Tautology): "
+                "candidate introduced tautological theorem(s) referencing implementation helpers. "
+                "Keep prior behavioral theorems and prove direct input-to-output properties.\n"
+            )
+        if cand_surv >= cur_surv:
+            return False, (
+                f"REJECTED PREVIOUS ATTEMPT (Monotonic Mutant-Kill Ratchet): "
+                f"surviving in-loop mutants did not decrease ({cand_surv} >= {cur_surv}). "
+                "Keep prior specification and add a theorem that falsifies the remaining surviving mutant(s).\n"
+            )
+    elif cur_clean and cur_taut and cand_taut and cand_surv >= cur_surv:
+        return False, (
+            "REJECTED PREVIOUS ATTEMPT (No Tautology/Mutant Progress): "
+            "candidate remains tautological without reducing surviving mutants.\n"
+        )
+
+    return True, ""
+
+
 def harden_postconditions(
     stripped_python: str,
     lean_code: str,
@@ -2430,14 +2475,16 @@ def harden_postconditions(
             saw_tautology = True
 
         if use_side_a_guardrail:
-            if not cand_audit["passed"]:
+            accept_cand, reject_feedback = _should_accept_guarded_candidate(
+                cur_audit, eval_state, cand_audit, cand_eval
+            )
+            if not accept_cand:
                 blocked_flags.update(cand_audit.get("gaming_flags", []))
-                guardrail_feedback = (
-                    f"REJECTED PREVIOUS ATTEMPT ({cand_audit['classification']}): "
-                    f"{cand_audit['feedback_message']}\n"
-                )
+                if cand_eval["tautology_detected"]:
+                    blocked_flags.add("tautology_cheat")
+                guardrail_feedback = reject_feedback
                 continue
-            # Clean candidate! Accept and update baseline
+            # Clean monotonic improvement! Accept and update baseline
             guardrail_feedback = ""
             cur_lean = cand
             cur_vres = cand_vres
