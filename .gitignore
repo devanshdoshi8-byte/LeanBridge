@@ -10,3 +10,7 @@ output.txt
 lean_workspace/tmp_*.lean
 lean_workspace/*_scratch.lean
 .pytest_cache/
+ANTIGRAVITY_*_REPORT.md
+*_SYNC_REPORT.md
+*_scratch.*
+scratch/

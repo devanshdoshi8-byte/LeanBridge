@@ -3,7 +3,7 @@
 ## 1. Documentation & Attribution Foundation
 
 - [ ] 1.1 Maintain `AI_USAGE.md` with verified IDE, model, provider, Lean 4.22.0, and attribution records.
-- [ ] 1.2 Complete `docs/V02_MANUAL_ANALYSIS.md` manually (Devansh only, zero AI answers): `easyset_10` selection criteria and Rahul's 7 questions for `easy_set__14_myremovespaces` and a second passing v0.1 task.
+- [ ] 1.2 Complete `docs/V02_MANUAL_ANALYSIS.md` manually (Devansh only, zero AI answers): `easyset_10` selection criteria and v0.2 Manual Specification Analysis (7-question audit) for `easy_set__14_myremovespaces` and a second passing v0.1 task.
 
 ## 2. Verification & Anti-Gaming Pipeline (v0.2 Delta)
 
