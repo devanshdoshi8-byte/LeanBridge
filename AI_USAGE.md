@@ -8,9 +8,8 @@ This document records the exact AI tooling, open-weight LLM configurations, Lean
 
 - **IDE**: Google Antigravity IDE (`Antigravity`)
 - **AI Assistant**: Gemini assistant inside Antigravity IDE
-- **Local Governance & Skills**:
-  - Workspace engineering rules: `.agents/rules/agent-rules.md` (present on experimental branches)
-  - Workspace agent skills: `.agents/skills/` (loaded by Antigravity for Lean 4.22.0 core constraints, GroqCloud reasoning-model settings, and research loop discipline)
+- **Local Skills**:
+  - Workspace agent skills under `.agents/skills/` (local tooling guidance for Lean 4.22.0 core constraints, GroqCloud reasoning-model settings, and research workflow)
 
 ---
 
